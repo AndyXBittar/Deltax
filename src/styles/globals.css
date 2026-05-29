@@ -1,0 +1,185 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap');
+
+:root {
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --color-red: #7B1C1C;
+    --color-red-light: #9B2222;
+    --color-red-dark: #5C1414;
+    /* Light mode */
+    --color-bg: #FFFFFF;
+    --color-surface: #F7F5F5;
+    --color-card: #F3F0F0;
+    --color-border: #E5DEDE;
+    --color-text: #1A1A1A;
+    --color-muted: #666666;
+    --color-nav-bg: var(--color-red);
+    --color-nav-text: #FFFFFF;
+    --topo-opacity: 0.35;
+}
+
+.dark {
+    --color-bg: #0D0D0D;
+    --color-surface: #141414;
+    --color-card: #1C1C1C;
+    --color-border: #2A2A2A;
+    --color-text: #F0EDED;
+    --color-muted: #888888;
+    --color-nav-bg: var(--color-red-dark);
+    --color-nav-text: #FFFFFF;
+    --topo-opacity: 0.10;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-red);
+    border-radius: 2px;
+}
+
+::selection {
+    background: var(--color-red);
+    color: white;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-red);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+@layer components {
+    .section-container {
+        @apply max-w-7xl mx-auto px-6 lg:px-12;
+    }
+
+    .section-py {
+        @apply py-20 lg:py-28;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center gap-2 px-6 py-2.5 font-medium text-sm tracking-wide rounded-full transition-all duration-300 text-white;
+        background-color: var(--color-red);
+    }
+
+        .btn-primary:hover {
+            background-color: var(--color-red-light);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(123,28,28,0.4);
+        }
+
+    .btn-outline {
+        @apply inline-flex items-center gap-2 px-7 py-3.5 font-medium text-sm tracking-wide rounded-full transition-all duration-300;
+        border: 1.5px solid var(--color-border);
+        color: var(--color-text);
+    }
+
+        .btn-outline:hover {
+            border-color: var(--color-red);
+            color: var(--color-red);
+            transform: translateY(-1px);
+        }
+
+    .card {
+        @apply rounded-xl p-8 transition-all duration-300;
+        background-color: var(--color-card);
+        border: 1px solid var(--color-border);
+    }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: rgba(123,28,28,0.25);
+        }
+
+    .tag {
+        font-family: var(--font-mono);
+        @apply text-xs tracking-widest uppercase;
+        color: var(--color-red);
+    }
+}
+
+/* ── Topo background ── */
+.topo-bg {
+    position: relative;
+}
+
+    .topo-bg::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: url('/images/topo-bg.jpg');
+        background-size: cover;
+        background-position: center;
+        opacity: var(--topo-opacity);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+/* ── Hero title — fully responsive ── */
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--color-red);
+    font-weight: 900;
+    line-height: 0.92;
+    font-size: clamp(5rem, 18vw, 18rem);
+    letter-spacing: -0.01em;
+}
+
+/* ── Blink cursor ── */
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ── Scroll reveal ── */
+@keyframes fadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
