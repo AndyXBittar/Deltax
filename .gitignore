@@ -23,7 +23,7 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
-.vercel
+.vercelgit push
 *.tsbuildinfo
 next-env.d.ts
 .vs/
