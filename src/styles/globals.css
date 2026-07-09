@@ -1,4 +1,5 @@
-﻿@tailwind base;
+﻿/* src/styles/globals.css */
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -43,9 +44,28 @@ body {
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-body);
-    -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    /*
+    Background-only transition, NOT color. Color inherits into every
+    descendant and forces WebKit to re-run text rasterization on every
+    child during the 300ms window — that's what was bleeding into
+    nearby images/cards. Background-color on the root paint layer alone
+    is enough for a smooth dark-mode switch without that cascade.
+  */
+    transition: background-color 0.3s ease;
+}
+
+/*
+  Font smoothing scoped to actual text-bearing elements only — never to
+  body/html. This keeps WebKit's glyph-antialiasing pass isolated from
+  the compositing of images, SVGs, and transformed/blurred containers
+  (navbar backdrop-filter, card hover transforms, etc.), which is what
+  was producing the soft/blurred edges on non-text elements.
+*/
+p, h1, h2, h3, h4, h5, h6, span, a, button, label, li, input, textarea {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
 }
 
 ::-webkit-scrollbar {
@@ -133,7 +153,19 @@ body {
         position: absolute;
         inset: 0;
         background-image: url('/images/topo-bg.jpg');
-        background-size: cover;
+        /*
+    `cover` was treating this contour-line PATTERN like a single photo —
+    stretching one fixed-resolution bitmap across the entire section,
+    which pixelates the instant the viewport exceeds the source's native
+    width (any ultrawide/4K monitor). A repeating pattern should tile,
+    not scale-to-fill. Fixing the tile to an explicit px size means the
+    same crisp source image repeats indefinitely — there is no upper
+    bound past which it degrades, regardless of monitor width.
+    Adjust the 240px value to match the pattern's natural seamless
+    repeat size (open topo-bg.jpg and check its pixel dimensions).
+  */
+        background-size: 240px 240px;
+        background-repeat: repeat;
         background-position: center;
         opacity: var(--topo-opacity);
         pointer-events: none;
