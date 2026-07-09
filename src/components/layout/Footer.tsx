@@ -15,7 +15,7 @@ const usefulLinks = [
 const socials = [
     {
         label: 'Facebook',
-        href: 'https://facebook.com',
+        href: 'https://www.facebook.com/Deltax.MN/',
         icon: (
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
@@ -25,7 +25,7 @@ const socials = [
     },
     {
         label: 'X (Twitter)',
-        href: 'https://x.com',
+        href: 'https://x.com/deltadrive2',
         icon: (
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -47,7 +47,7 @@ const socials = [
     },
     {
         label: 'LinkedIn',
-        href: 'https://linkedin.com',
+        href: 'https://www.linkedin.com/company/deltaxsolutions/',
         icon: (
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" />
