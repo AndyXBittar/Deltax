@@ -1,3 +1,4 @@
+// src/app/say-hi/page.tsx
 'use client'
 
 import { useState } from 'react'
@@ -9,351 +10,433 @@ import { AnimateIn } from '@/components/ui/AnimateIn'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const schema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
-  company: z.string().optional(),
-  service: z.string().min(1, 'Please select a service'),
-  budget: z.string().min(1, 'Please select a budget range'),
-  message: z.string().min(20, 'Message must be at least 20 characters'),
+    name: z.string().min(2, 'Name must be at least 2 characters'),
+    email: z.string().email('Please enter a valid email address'),
+    company: z.string().optional(),
+    service: z.string().min(1, 'Please select a service'),
+    budget: z.string().min(1, 'Please select a budget range'),
+    message: z.string().min(20, 'Message must be at least 20 characters'),
 })
 
 type FormValues = z.infer<typeof schema>
 
 const services = [
-  'Web Development',
-  'Mobile App Development',
-  'UI/UX Design',
-  'CMS Solutions',
-  'E-commerce',
-  'ERP / Enterprise Software',
-  'Other',
+    'Web Development',
+    'Mobile App Development',
+    'UI/UX Design',
+    'CMS Solutions',
+    'E-commerce',
+    'ERP / Enterprise Software',
+    'Other',
 ]
 
 const budgets = [
-  'Under $5,000',
-  '$5,000 – $15,000',
-  '$15,000 – $50,000',
-  '$50,000 – $100,000',
-  '$100,000+',
-  'Not sure yet',
+    'Under $5,000',
+    '$5,000 – $15,000',
+    '$15,000 – $50,000',
+    '$50,000 – $100,000',
+    '$100,000+',
+    'Not sure yet',
 ]
 
+const inputStyle = (hasError: boolean) => ({
+    width: '100%',
+    background: 'var(--color-card)',
+    border: `1px solid ${hasError ? '#ef4444' : 'var(--color-border)'}`,
+    borderRadius: '8px',
+    padding: '12px 16px',
+    color: 'var(--color-text)',
+    fontSize: '14px',
+    fontFamily: 'var(--font-body)',
+    outline: 'none',
+    transition: 'border-color 0.2s',
+})
+
 export default function SayHiPage() {
-  const [submitted, setSubmitted] = useState(false)
-  const [submitting, setSubmitting] = useState(false)
+    const [submitted, setSubmitted] = useState(false)
+    const [submitting, setSubmitting] = useState(false)
+    const [serverError, setServerError] = useState('')
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset,
-  } = useForm<FormValues>({ resolver: zodResolver(schema) })
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+        reset,
+    } = useForm<FormValues>({ resolver: zodResolver(schema) })
 
-  const onSubmit = async (data: FormValues) => {
-    setSubmitting(true)
-    // Replace this with your actual form handler:
-    // - Resend / SendGrid for email
-    // - HubSpot / Salesforce for CRM
-    // - Or a Next.js API route at /api/contact
-    await new Promise((r) => setTimeout(r, 1200)) // simulate network
-    console.log('Form submission:', data)
-    setSubmitted(true)
-    setSubmitting(false)
-    reset()
-  }
+    const onSubmit = async (data: FormValues) => {
+        setSubmitting(true)
+        setServerError('')
 
-  return (
-    <>
-      {/* Header */}
-      <section className="relative pt-40 pb-20 border-b border-brand-border grid-bg" aria-label="Contact header">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse 60% 60% at 50% 0%, rgba(200,169,110,0.05) 0%, transparent 70%)',
-          }}
-          aria-hidden="true"
-        />
-        <div className="section-container">
-          <AnimateIn>
-            <nav className="flex items-center gap-2 font-mono text-xs text-brand-muted mb-8" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-brand-accent transition-colors">Home</Link>
-              <span>/</span>
-              <span className="text-brand-accent">Say Hi</span>
-            </nav>
-            <h1 className="text-display text-6xl md:text-8xl text-brand-light mb-6">
-              SAY<br /><span className="text-brand-accent">HI.</span>
-            </h1>
-            <p className="text-brand-muted text-lg max-w-xl leading-relaxed">
-              Tell us about your project. We'll get back to you within one business day.
-            </p>
-          </AnimateIn>
-        </div>
-      </section>
+        try {
+            const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data),
+            })
 
-      {/* Contact section */}
-      <section className="section-py" aria-label="Contact form and info">
-        <div className="section-container">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
+            const json = await res.json()
 
-            {/* Info sidebar */}
-            <AnimateIn direction="left" className="lg:col-span-1">
-              <div className="space-y-10 lg:sticky lg:top-28">
-                <div>
-                  <span className="tag mb-4 block">Get in touch</span>
-                  <h2 className="text-display text-4xl text-brand-light mb-6">
-                    LET'S BUILD<br />
-                    <span className="text-brand-accent">TOGETHER</span>
-                  </h2>
-                  <p className="text-brand-muted text-sm leading-relaxed">
-                    Whether you're starting from scratch or looking to level up an existing product, we'd love to hear from you.
-                  </p>
-                </div>
+            if (!res.ok || !json.success) {
+                setServerError(json.message || 'Something went wrong. Please try again.')
+                setSubmitting(false)
+                return
+            }
 
-                <div className="space-y-6">
-                  {[
-                    {
-                      label: 'Email',
-                      value: 'hello@deltax.solutions',
-                      href: 'mailto:hello@deltax.solutions',
-                    },
-                    {
-                      label: 'Location',
-                      value: 'Minnesota, USA',
-                      href: null,
-                    },
-                    {
-                      label: 'Hours',
-                      value: 'Mon–Fri, 8AM–5PM CT',
-                      href: null,
-                    },
-                  ].map((item) => (
-                    <div key={item.label}>
-                      <p className="font-mono text-xs text-brand-accent tracking-widest mb-1">{item.label.toUpperCase()}</p>
-                      {item.href ? (
-                        <a
-                          href={item.href}
-                          className="text-brand-light text-sm hover:text-brand-accent transition-colors"
+            setSubmitted(true)
+            reset()
+        } catch {
+            setServerError('Network error. Please check your connection and try again.')
+        } finally {
+            setSubmitting(false)
+        }
+    }
+
+    return (
+        <>
+            {/* Header */}
+            <section
+                className="topo-bg"
+                style={{
+                    position: 'relative',
+                    paddingTop: 'clamp(100px, 14vw, 160px)',
+                    paddingBottom: 'clamp(2rem, 5vw, 4rem)',
+                    borderBottom: '1px solid var(--color-border)',
+                }}
+            >
+                <div className="section-container" style={{ position: 'relative', zIndex: 1 }}>
+                    <AnimateIn>
+                        <nav
+                            style={{
+                                display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '2rem',
+                                fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-muted)'
+                            }}
+                            aria-label="Breadcrumb"
                         >
-                          {item.value}
-                        </a>
-                      ) : (
-                        <p className="text-brand-light text-sm">{item.value}</p>
-                      )}
-                    </div>
-                  ))}
-                </div>
-
-                <div className="pt-6 border-t border-brand-border">
-                  <p className="font-mono text-xs text-brand-muted tracking-widest mb-4">RESPONSE TIME</p>
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" aria-hidden="true" />
-                    <span className="text-brand-light text-sm">Within 1 business day</span>
-                  </div>
-                </div>
-              </div>
-            </AnimateIn>
-
-            {/* Form */}
-            <AnimateIn direction="right" className="lg:col-span-2">
-              <AnimatePresence mode="wait">
-                {submitted ? (
-                  <motion.div
-                    key="success"
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="card flex flex-col items-center justify-center text-center py-20"
-                    role="alert"
-                    aria-live="polite"
-                  >
-                    <div className="w-16 h-16 rounded-full border-2 border-brand-accent flex items-center justify-center mb-6">
-                      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                        <path d="M5 14l7 7L23 7" stroke="var(--color-accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </div>
-                    <h3 className="text-display text-4xl text-brand-light mb-4">MESSAGE SENT!</h3>
-                    <p className="text-brand-muted mb-8 max-w-sm">
-                      Thanks for reaching out. We'll review your project details and get back to you within one business day.
-                    </p>
-                    <button
-                      onClick={() => setSubmitted(false)}
-                      className="btn-outline"
-                    >
-                      Send Another Message
-                    </button>
-                  </motion.div>
-                ) : (
-                  <motion.form
-                    key="form"
-                    onSubmit={handleSubmit(onSubmit)}
-                    className="space-y-6"
-                    noValidate
-                    aria-label="Contact form"
-                  >
-                    {/* Name + Email */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                      <div>
-                        <label htmlFor="name" className="font-mono text-xs text-brand-accent tracking-widest block mb-2">
-                          NAME *
-                        </label>
-                        <input
-                          id="name"
-                          type="text"
-                          autoComplete="name"
-                          {...register('name')}
-                          aria-invalid={!!errors.name}
-                          aria-describedby={errors.name ? 'name-error' : undefined}
-                          className={`w-full bg-brand-card border rounded-sm px-4 py-3.5 text-brand-light text-sm font-body placeholder-brand-muted/40 focus:outline-none focus:border-brand-accent transition-colors ${
-                            errors.name ? 'border-red-500/60' : 'border-brand-border'
-                          }`}
-                          placeholder="John Smith"
-                        />
-                        {errors.name && (
-                          <p id="name-error" className="mt-1.5 text-red-400 text-xs font-mono" role="alert">{errors.name.message}</p>
-                        )}
-                      </div>
-
-                      <div>
-                        <label htmlFor="email" className="font-mono text-xs text-brand-accent tracking-widest block mb-2">
-                          EMAIL *
-                        </label>
-                        <input
-                          id="email"
-                          type="email"
-                          autoComplete="email"
-                          {...register('email')}
-                          aria-invalid={!!errors.email}
-                          aria-describedby={errors.email ? 'email-error' : undefined}
-                          className={`w-full bg-brand-card border rounded-sm px-4 py-3.5 text-brand-light text-sm font-body placeholder-brand-muted/40 focus:outline-none focus:border-brand-accent transition-colors ${
-                            errors.email ? 'border-red-500/60' : 'border-brand-border'
-                          }`}
-                          placeholder="john@company.com"
-                        />
-                        {errors.email && (
-                          <p id="email-error" className="mt-1.5 text-red-400 text-xs font-mono" role="alert">{errors.email.message}</p>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Company */}
-                    <div>
-                      <label htmlFor="company" className="font-mono text-xs text-brand-accent tracking-widest block mb-2">
-                        COMPANY <span className="text-brand-muted">(optional)</span>
-                      </label>
-                      <input
-                        id="company"
-                        type="text"
-                        autoComplete="organization"
-                        {...register('company')}
-                        className="w-full bg-brand-card border border-brand-border rounded-sm px-4 py-3.5 text-brand-light text-sm font-body placeholder-brand-muted/40 focus:outline-none focus:border-brand-accent transition-colors"
-                        placeholder="Acme Corp"
-                      />
-                    </div>
-
-                    {/* Service + Budget */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                      <div>
-                        <label htmlFor="service" className="font-mono text-xs text-brand-accent tracking-widest block mb-2">
-                          SERVICE NEEDED *
-                        </label>
-                        <select
-                          id="service"
-                          {...register('service')}
-                          aria-invalid={!!errors.service}
-                          aria-describedby={errors.service ? 'service-error' : undefined}
-                          className={`w-full bg-brand-card border rounded-sm px-4 py-3.5 text-brand-light text-sm font-body focus:outline-none focus:border-brand-accent transition-colors appearance-none cursor-pointer ${
-                            errors.service ? 'border-red-500/60' : 'border-brand-border'
-                          }`}
+                            <Link href="/" style={{ color: 'var(--color-muted)', textDecoration: 'none' }}
+                                onMouseEnter={e => ((e.target as HTMLElement).style.color = 'var(--color-red)')}
+                                onMouseLeave={e => ((e.target as HTMLElement).style.color = 'var(--color-muted)')}>
+                                Home
+                            </Link>
+                            <span>/</span>
+                            <span style={{ color: 'var(--color-red)' }}>Contact us</span>
+                        </nav>
+                        <h1
+                            style={{
+                                fontFamily: 'var(--font-display)', fontSize: 'clamp(3rem, 8vw, 6rem)',
+                                fontWeight: 900, color: 'var(--color-text)', lineHeight: 1, marginBottom: '1rem'
+                            }}
                         >
-                          <option value="" className="bg-brand-card">Select a service...</option>
-                          {services.map((s) => (
-                            <option key={s} value={s} className="bg-brand-card">{s}</option>
-                          ))}
-                        </select>
-                        {errors.service && (
-                          <p id="service-error" className="mt-1.5 text-red-400 text-xs font-mono" role="alert">{errors.service.message}</p>
-                        )}
-                      </div>
+                            Say <span style={{ color: 'var(--color-red)' }}>Hi.</span>
+                        </h1>
+                        <p style={{ color: 'var(--color-muted)', fontSize: '1.1rem', maxWidth: '520px', lineHeight: 1.6 }}>
+                            Tell us about your project. We&apos;ll get back to you within one business day.
+                        </p>
+                    </AnimateIn>
+                </div>
+            </section>
 
-                      <div>
-                        <label htmlFor="budget" className="font-mono text-xs text-brand-accent tracking-widest block mb-2">
-                          BUDGET RANGE *
-                        </label>
-                        <select
-                          id="budget"
-                          {...register('budget')}
-                          aria-invalid={!!errors.budget}
-                          aria-describedby={errors.budget ? 'budget-error' : undefined}
-                          className={`w-full bg-brand-card border rounded-sm px-4 py-3.5 text-brand-light text-sm font-body focus:outline-none focus:border-brand-accent transition-colors appearance-none cursor-pointer ${
-                            errors.budget ? 'border-red-500/60' : 'border-brand-border'
-                          }`}
-                        >
-                          <option value="" className="bg-brand-card">Select a range...</option>
-                          {budgets.map((b) => (
-                            <option key={b} value={b} className="bg-brand-card">{b}</option>
-                          ))}
-                        </select>
-                        {errors.budget && (
-                          <p id="budget-error" className="mt-1.5 text-red-400 text-xs font-mono" role="alert">{errors.budget.message}</p>
-                        )}
-                      </div>
+            {/* Form + Info */}
+            <section className="section-py" aria-label="Contact form">
+                <div className="section-container">
+                    <div className="grid grid-cols-1 lg:grid-cols-3" style={{ gap: '4rem' }}>
+
+                        {/* Sidebar info */}
+                        <AnimateIn direction="left" className="lg:col-span-1">
+                            <div style={{ position: 'sticky', top: '100px', display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
+                                <div>
+                                    <span className="tag" style={{ display: 'block', marginBottom: '1rem' }}>Get in touch</span>
+                                    <h2 style={{
+                                        fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 700,
+                                        color: 'var(--color-text)', lineHeight: 1.2, marginBottom: '1rem'
+                                    }}>
+                                        Let&apos;s Build <span style={{ color: 'var(--color-red)' }}>Together</span>
+                                    </h2>
+                                    <p style={{ color: 'var(--color-muted)', fontSize: '0.9rem', lineHeight: 1.7 }}>
+                                        Whether you&apos;re starting from scratch or leveling up an existing product, we&apos;d love to hear from you.
+                                    </p>
+                                </div>
+
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                                    {[
+                                        { label: 'Email', value: 'Hello@deltax.solutions', href: 'mailto:Hello@deltax.solutions' },
+                                        { label: 'Location', value: 'Minnesota, USA', href: null },
+                                        { label: 'Hours', value: 'Mon–Fri, 8AM–5PM CT', href: null },
+                                    ].map(item => (
+                                        <div key={item.label}>
+                                            <p style={{
+                                                fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--color-red)',
+                                                letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '4px'
+                                            }}>
+                                                {item.label}
+                                            </p>
+                                            {item.href
+                                                ? <a href={item.href} style={{ color: 'var(--color-text)', fontSize: '0.9rem', textDecoration: 'none' }}>
+                                                    {item.value}
+                                                </a>
+                                                : <p style={{ color: 'var(--color-text)', fontSize: '0.9rem', margin: 0 }}>{item.value}</p>
+                                            }
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <div style={{ paddingTop: '1.5rem', borderTop: '1px solid var(--color-border)' }}>
+                                    <p style={{
+                                        fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--color-muted)',
+                                        letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.75rem'
+                                    }}>
+                                        Response Time
+                                    </p>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                        <span style={{
+                                            width: '8px', height: '8px', borderRadius: '50%',
+                                            background: '#22c55e', display: 'inline-block', animation: 'pulse 2s infinite'
+                                        }} />
+                                        <span style={{ color: 'var(--color-text)', fontSize: '0.9rem' }}>Within 1 business day</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </AnimateIn>
+
+                        {/* Form */}
+                        <AnimateIn direction="right" className="lg:col-span-2">
+                            <AnimatePresence mode="wait">
+                                {submitted ? (
+                                    <motion.div
+                                        key="success"
+                                        initial={{ opacity: 0, scale: 0.96 }}
+                                        animate={{ opacity: 1, scale: 1 }}
+                                        className="card"
+                                        style={{
+                                            display: 'flex', flexDirection: 'column', alignItems: 'center',
+                                            justifyContent: 'center', textAlign: 'center', padding: '5rem 2rem'
+                                        }}
+                                        role="alert"
+                                        aria-live="polite"
+                                    >
+                                        <div style={{
+                                            width: '64px', height: '64px', borderRadius: '50%',
+                                            border: '2px solid var(--color-red)', display: 'flex',
+                                            alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem'
+                                        }}>
+                                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                                                <path d="M5 14l7 7L23 7" stroke="var(--color-red)" strokeWidth="2.5"
+                                                    strokeLinecap="round" strokeLinejoin="round" />
+                                            </svg>
+                                        </div>
+                                        <h3 style={{
+                                            fontFamily: 'var(--font-display)', fontSize: '2rem',
+                                            color: 'var(--color-text)', marginBottom: '0.75rem', fontWeight: 700
+                                        }}>
+                                            Message Sent!
+                                        </h3>
+                                        <p style={{ color: 'var(--color-muted)', marginBottom: '2rem', maxWidth: '360px' }}>
+                                            Thanks for reaching out. We&apos;ll review your project and get back to you within one business day.
+                                        </p>
+                                        <button onClick={() => setSubmitted(false)} className="btn-outline">
+                                            Send Another Message
+                                        </button>
+                                    </motion.div>
+                                ) : (
+                                    <motion.form
+                                        key="form"
+                                        onSubmit={handleSubmit(onSubmit)}
+                                        noValidate
+                                        aria-label="Contact form"
+                                        style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}
+                                    >
+                                        {/* Name + Email */}
+                                        <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: '1.5rem' }}>
+                                            <div>
+                                                <label htmlFor="name" style={{
+                                                    display: 'block', fontFamily: 'var(--font-mono)',
+                                                    fontSize: '0.65rem', color: 'var(--color-red)', letterSpacing: '0.15em',
+                                                    textTransform: 'uppercase', marginBottom: '8px'
+                                                }}>
+                                                    Name *
+                                                </label>
+                                                <input id="name" type="text" autoComplete="name"
+                                                    {...register('name')}
+                                                    placeholder="John Smith"
+                                                    style={inputStyle(!!errors.name)}
+                                                />
+                                                {errors.name && (
+                                                    <p role="alert" style={{
+                                                        color: '#ef4444', fontSize: '0.75rem',
+                                                        fontFamily: 'var(--font-mono)', marginTop: '6px'
+                                                    }}>
+                                                        {errors.name.message}
+                                                    </p>
+                                                )}
+                                            </div>
+                                            <div>
+                                                <label htmlFor="email" style={{
+                                                    display: 'block', fontFamily: 'var(--font-mono)',
+                                                    fontSize: '0.65rem', color: 'var(--color-red)', letterSpacing: '0.15em',
+                                                    textTransform: 'uppercase', marginBottom: '8px'
+                                                }}>
+                                                    Email *
+                                                </label>
+                                                <input id="email" type="email" autoComplete="email"
+                                                    {...register('email')}
+                                                    placeholder="john@company.com"
+                                                    style={inputStyle(!!errors.email)}
+                                                />
+                                                {errors.email && (
+                                                    <p role="alert" style={{
+                                                        color: '#ef4444', fontSize: '0.75rem',
+                                                        fontFamily: 'var(--font-mono)', marginTop: '6px'
+                                                    }}>
+                                                        {errors.email.message}
+                                                    </p>
+                                                )}
+                                            </div>
+                                        </div>
+
+                                        {/* Company */}
+                                        <div>
+                                            <label htmlFor="company" style={{
+                                                display: 'block', fontFamily: 'var(--font-mono)',
+                                                fontSize: '0.65rem', color: 'var(--color-red)', letterSpacing: '0.15em',
+                                                textTransform: 'uppercase', marginBottom: '8px'
+                                            }}>
+                                                Company <span style={{ color: 'var(--color-muted)' }}>(optional)</span>
+                                            </label>
+                                            <input id="company" type="text" autoComplete="organization"
+                                                {...register('company')}
+                                                placeholder="Acme Corp"
+                                                style={inputStyle(false)}
+                                            />
+                                        </div>
+
+                                        {/* Service + Budget */}
+                                        <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: '1.5rem' }}>
+                                            <div>
+                                                <label htmlFor="service" style={{
+                                                    display: 'block', fontFamily: 'var(--font-mono)',
+                                                    fontSize: '0.65rem', color: 'var(--color-red)', letterSpacing: '0.15em',
+                                                    textTransform: 'uppercase', marginBottom: '8px'
+                                                }}>
+                                                    Service Needed *
+                                                </label>
+                                                <select id="service" {...register('service')}
+                                                    style={{ ...inputStyle(!!errors.service), appearance: 'none', cursor: 'pointer' }}>
+                                                    <option value="">Select a service...</option>
+                                                    {services.map(s => <option key={s} value={s}>{s}</option>)}
+                                                </select>
+                                                {errors.service && (
+                                                    <p role="alert" style={{
+                                                        color: '#ef4444', fontSize: '0.75rem',
+                                                        fontFamily: 'var(--font-mono)', marginTop: '6px'
+                                                    }}>
+                                                        {errors.service.message}
+                                                    </p>
+                                                )}
+                                            </div>
+                                            <div>
+                                                <label htmlFor="budget" style={{
+                                                    display: 'block', fontFamily: 'var(--font-mono)',
+                                                    fontSize: '0.65rem', color: 'var(--color-red)', letterSpacing: '0.15em',
+                                                    textTransform: 'uppercase', marginBottom: '8px'
+                                                }}>
+                                                    Budget Range *
+                                                </label>
+                                                <select id="budget" {...register('budget')}
+                                                    style={{ ...inputStyle(!!errors.budget), appearance: 'none', cursor: 'pointer' }}>
+                                                    <option value="">Select a range...</option>
+                                                    {budgets.map(b => <option key={b} value={b}>{b}</option>)}
+                                                </select>
+                                                {errors.budget && (
+                                                    <p role="alert" style={{
+                                                        color: '#ef4444', fontSize: '0.75rem',
+                                                        fontFamily: 'var(--font-mono)', marginTop: '6px'
+                                                    }}>
+                                                        {errors.budget.message}
+                                                    </p>
+                                                )}
+                                            </div>
+                                        </div>
+
+                                        {/* Message */}
+                                        <div>
+                                            <label htmlFor="message" style={{
+                                                display: 'block', fontFamily: 'var(--font-mono)',
+                                                fontSize: '0.65rem', color: 'var(--color-red)', letterSpacing: '0.15em',
+                                                textTransform: 'uppercase', marginBottom: '8px'
+                                            }}>
+                                                Tell Us About Your Project *
+                                            </label>
+                                            <textarea id="message" rows={6}
+                                                {...register('message')}
+                                                placeholder="Describe your project, goals, timeline, and any requirements..."
+                                                style={{ ...inputStyle(!!errors.message), resize: 'none' }}
+                                            />
+                                            {errors.message && (
+                                                <p role="alert" style={{
+                                                    color: '#ef4444', fontSize: '0.75rem',
+                                                    fontFamily: 'var(--font-mono)', marginTop: '6px'
+                                                }}>
+                                                    {errors.message.message}
+                                                </p>
+                                            )}
+                                        </div>
+
+                                        {/* Server error */}
+                                        {serverError && (
+                                            <div role="alert" style={{
+                                                padding: '12px 16px', background: 'rgba(239,68,68,0.1)',
+                                                border: '1px solid rgba(239,68,68,0.3)', borderRadius: '8px',
+                                                color: '#ef4444', fontSize: '0.875rem'
+                                            }}>
+                                                {serverError}
+                                            </div>
+                                        )}
+
+                                        {/* Submit */}
+                                        <button
+                                            type="submit"
+                                            disabled={submitting}
+                                            className="btn-primary"
+                                            style={{
+                                                justifyContent: 'center', padding: '1rem 2rem',
+                                                fontSize: '0.95rem', opacity: submitting ? 0.65 : 1,
+                                                cursor: submitting ? 'not-allowed' : 'pointer'
+                                            }}
+                                            aria-busy={submitting}
+                                        >
+                                            {submitting ? (
+                                                <>
+                                                    <svg className="animate-spin" width="16" height="16" viewBox="0 0 24 24"
+                                                        fill="none" aria-hidden="true">
+                                                        <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3"
+                                                            strokeDasharray="31.4" strokeDashoffset="10" />
+                                                    </svg>
+                                                    Sending...
+                                                </>
+                                            ) : (
+                                                <>
+                                                    Send Message
+                                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                                                        <path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" strokeWidth="1.5"
+                                                            strokeLinecap="round" strokeLinejoin="round" />
+                                                    </svg>
+                                                </>
+                                            )}
+                                        </button>
+
+                                        <p style={{
+                                            color: 'var(--color-muted)', fontSize: '0.75rem',
+                                            textAlign: 'center', fontFamily: 'var(--font-mono)'
+                                        }}>
+                                            We typically respond within 1 business day. No spam, ever.
+                                        </p>
+                                    </motion.form>
+                                )}
+                            </AnimatePresence>
+                        </AnimateIn>
                     </div>
-
-                    {/* Message */}
-                    <div>
-                      <label htmlFor="message" className="font-mono text-xs text-brand-accent tracking-widest block mb-2">
-                        TELL US ABOUT YOUR PROJECT *
-                      </label>
-                      <textarea
-                        id="message"
-                        rows={6}
-                        {...register('message')}
-                        aria-invalid={!!errors.message}
-                        aria-describedby={errors.message ? 'message-error' : undefined}
-                        className={`w-full bg-brand-card border rounded-sm px-4 py-3.5 text-brand-light text-sm font-body placeholder-brand-muted/40 focus:outline-none focus:border-brand-accent transition-colors resize-none ${
-                          errors.message ? 'border-red-500/60' : 'border-brand-border'
-                        }`}
-                        placeholder="Describe your project, goals, timeline, and any specific requirements..."
-                      />
-                      {errors.message && (
-                        <p id="message-error" className="mt-1.5 text-red-400 text-xs font-mono" role="alert">{errors.message.message}</p>
-                      )}
-                    </div>
-
-                    {/* Submit */}
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="btn-primary w-full justify-center py-4 text-sm disabled:opacity-60 disabled:cursor-not-allowed"
-                      aria-busy={submitting}
-                    >
-                      {submitting ? (
-                        <>
-                          <svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeDasharray="31.4" strokeDashoffset="10" />
-                          </svg>
-                          Sending...
-                        </>
-                      ) : (
-                        <>
-                          Send Message
-                          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                            <path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                          </svg>
-                        </>
-                      )}
-                    </button>
-
-                    <p className="text-brand-muted text-xs text-center font-mono">
-                      We typically respond within 1 business day. No spam, ever.
-                    </p>
-                  </motion.form>
-                )}
-              </AnimatePresence>
-            </AnimateIn>
-          </div>
-        </div>
-      </section>
-    </>
-  )
+                </div>
+            </section>
+        </>
+    )
 }

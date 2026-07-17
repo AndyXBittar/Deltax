@@ -89,7 +89,7 @@ export default function AboutPage() {
                 aria-label="DeltaX Solutions team"
               >
                 <Image
-                  src="/images/about-team.jpg"
+                  src="/images/Team.png"
                   alt="DeltaX Solutions team members collaborating in their Minnesota office"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
