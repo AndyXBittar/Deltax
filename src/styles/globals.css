@@ -1,9 +1,16 @@
 ﻿/* src/styles/globals.css */
+
+/*
+  @import MUST be the very first rule — before @tailwind directives.
+  Turbopack (Next 16) enforces this strictly.
+  However, the cleanest approach for Next 16 is to move Google Fonts
+  into layout.tsx using next/font/google (zero layout shift, no network
+  request from CSS). This file now contains zero @import statements.
+*/
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap');
 
 :root {
     --font-display: 'Playfair Display', serif;
@@ -45,23 +52,9 @@ body {
     color: var(--color-text);
     font-family: var(--font-body);
     overflow-x: hidden;
-    /*
-    Background-only transition, NOT color. Color inherits into every
-    descendant and forces WebKit to re-run text rasterization on every
-    child during the 300ms window — that's what was bleeding into
-    nearby images/cards. Background-color on the root paint layer alone
-    is enough for a smooth dark-mode switch without that cascade.
-  */
     transition: background-color 0.3s ease;
 }
 
-/*
-  Font smoothing scoped to actual text-bearing elements only — never to
-  body/html. This keeps WebKit's glyph-antialiasing pass isolated from
-  the compositing of images, SVGs, and transformed/blurred containers
-  (navbar backdrop-filter, card hover transforms, etc.), which is what
-  was producing the soft/blurred edges on non-text elements.
-*/
 p, h1, h2, h3, h4, h5, h6, span, a, button, label, li, input, textarea {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -153,17 +146,6 @@ p, h1, h2, h3, h4, h5, h6, span, a, button, label, li, input, textarea {
         position: absolute;
         inset: 0;
         background-image: url('/images/topo-bg.jpg');
-        /*
-    `cover` was treating this contour-line PATTERN like a single photo —
-    stretching one fixed-resolution bitmap across the entire section,
-    which pixelates the instant the viewport exceeds the source's native
-    width (any ultrawide/4K monitor). A repeating pattern should tile,
-    not scale-to-fill. Fixing the tile to an explicit px size means the
-    same crisp source image repeats indefinitely — there is no upper
-    bound past which it degrades, regardless of monitor width.
-    Adjust the 240px value to match the pattern's natural seamless
-    repeat size (open topo-bg.jpg and check its pixel dimensions).
-  */
         background-size: 240px 240px;
         background-repeat: repeat;
         background-position: center;
@@ -172,7 +154,7 @@ p, h1, h2, h3, h4, h5, h6, span, a, button, label, li, input, textarea {
         z-index: 0;
     }
 
-/* ── Hero title — fully responsive ── */
+/* ── Hero title ── */
 .hero-title {
     font-family: 'Playfair Display', serif;
     color: var(--color-red);
@@ -182,7 +164,7 @@ p, h1, h2, h3, h4, h5, h6, span, a, button, label, li, input, textarea {
     letter-spacing: -0.01em;
 }
 
-/* ── Blink cursor ── */
+/* ── Animations ── */
 @keyframes blink {
     0%, 100% {
         opacity: 1;
@@ -193,7 +175,6 @@ p, h1, h2, h3, h4, h5, h6, span, a, button, label, li, input, textarea {
     }
 }
 
-/* ── Scroll reveal ── */
 @keyframes fadeUp {
     0% {
         opacity: 0;

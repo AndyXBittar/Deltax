@@ -3,6 +3,9 @@
 const nextConfig = {
     images: {
         formats: ['image/avif', 'image/webp'],
+        // Declare every quality value used across the project:
+        // 75 = Next.js default, 90 = TeamC.avif, 100 = Footer.jpeg
+        qualities: [75, 90, 100],
         minimumCacheTTL: 60,
         remotePatterns: [
             {

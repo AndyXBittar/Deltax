@@ -1,8 +1,36 @@
 // src/app/layout.tsx
 import type { Metadata } from 'next'
+import { Playfair_Display, Inter, JetBrains_Mono } from 'next/font/google'
 import '@/styles/globals.css'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
+
+/*
+  next/font/google downloads fonts at build time and self-hosts them.
+  Zero external network requests, zero layout shift, works perfectly
+  with Turbopack in Next 16. Replaces the @import in globals.css.
+*/
+const playfair = Playfair_Display({
+    subsets: ['latin'],
+    weight: ['700', '900'],
+    style: ['normal', 'italic'],
+    variable: '--font-display',
+    display: 'swap',
+})
+
+const inter = Inter({
+    subsets: ['latin'],
+    weight: ['300', '400', '500', '600'],
+    variable: '--font-body',
+    display: 'swap',
+})
+
+const jetbrainsMono = JetBrains_Mono({
+    subsets: ['latin'],
+    weight: ['300', '400'],
+    variable: '--font-mono',
+    display: 'swap',
+})
 
 export const metadata: Metadata = {
     metadataBase: new URL('https://deltax.solutions'),
@@ -26,34 +54,24 @@ export const metadata: Metadata = {
     ],
     authors: [{ name: 'DeltaX Solutions', url: 'https://deltax.solutions' }],
     creator: 'DeltaX Solutions',
-
-    // ── Favicon & icons ──────────────────────────────────────────────
     icons: {
-        // Browser tab favicon
-        icon: [
-            { url: '/images/favicon.png', type: 'image/png' },
-        ],
-        // Apple home screen icon
-        apple: [
-            { url: '/images/favicon.png', type: 'image/png' },
-        ],
-        // Shortcut icon (legacy browsers)
+        icon: [{ url: '/images/favicon.png', type: 'image/png' }],
+        apple: [{ url: '/images/favicon.png', type: 'image/png' }],
         shortcut: '/images/favicon.png',
     },
-
     openGraph: {
         type: 'website',
         locale: 'en_US',
         url: 'https://deltax.solutions',
         siteName: 'DeltaX Solutions',
         title: 'DeltaX Solutions — Top Web & Mobile Development',
-        description: 'We craft solutions tailored to your company\'s requirements.',
+        description: "We craft solutions tailored to your company's requirements.",
         images: [{ url: '/images/og-image.jpg', width: 1200, height: 630, alt: 'DeltaX Solutions' }],
     },
     twitter: {
         card: 'summary_large_image',
         title: 'DeltaX Solutions — Top Web & Mobile Development',
-        description: 'We craft solutions tailored to your company\'s requirements.',
+        description: "We craft solutions tailored to your company's requirements.",
         images: ['/images/og-image.jpg'],
     },
     robots: {
@@ -72,7 +90,7 @@ const jsonLd = {
     logo: 'https://deltax.solutions/images/favicon.png',
     description: 'DeltaX Solutions builds cutting-edge web apps, mobile apps, and enterprise software.',
     address: { '@type': 'PostalAddress', addressLocality: 'Minnesota', addressCountry: 'US' },
-    contactPoint: { '@type': 'ContactPoint', email: 'hello@deltax.solutions', contactType: 'customer service' },
+    contactPoint: { '@type': 'ContactPoint', email: 'Hello@deltax.solutions', contactType: 'customer service' },
 }
 
 const darkModeScript = `
@@ -89,12 +107,17 @@ const darkModeScript = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+        <html
+            lang="en"
+            className={`scroll-smooth ${playfair.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+            suppressHydrationWarning
+        >
             <head>
                 <script dangerouslySetInnerHTML={{ __html: darkModeScript }} />
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-                <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+                />
             </head>
             <body>
                 <Navbar />
