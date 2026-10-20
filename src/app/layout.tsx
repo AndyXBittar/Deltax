@@ -1,15 +1,11 @@
 // src/app/layout.tsx
 import type { Metadata } from 'next'
+import Script from 'next/script'
 import { Playfair_Display, Inter, JetBrains_Mono } from 'next/font/google'
 import '@/styles/globals.css'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 
-/*
-  next/font/google downloads fonts at build time and self-hosts them.
-  Zero external network requests, zero layout shift, works perfectly
-  with Turbopack in Next 16. Replaces the @import in globals.css.
-*/
 const playfair = Playfair_Display({
     subsets: ['latin'],
     weight: ['700', '900'],
@@ -39,18 +35,12 @@ export const metadata: Metadata = {
         template: '%s | DeltaX Solutions',
     },
     description:
-        'DeltaX Solutions builds cutting-edge web apps, mobile apps, and enterprise software tailored to your business. Based in Minnesota. B2B & B2C software development.',
+        'DeltaX Solutions builds cutting-edge web apps, mobile apps, and enterprise software tailored to your business. Based in Minnesota.',
     keywords: [
-        'web development Minnesota',
-        'mobile app development',
-        'software development company',
-        'React development',
-        'Next.js agency',
-        'UI UX design',
-        'CMS solutions',
-        'B2B software',
-        'enterprise software',
-        'DeltaX Solutions',
+        'web development Minnesota', 'mobile app development',
+        'software development company', 'React development',
+        'Next.js agency', 'UI UX design', 'CMS solutions',
+        'B2B software', 'enterprise software', 'DeltaX Solutions',
     ],
     authors: [{ name: 'DeltaX Solutions', url: 'https://deltax.solutions' }],
     creator: 'DeltaX Solutions',
@@ -60,8 +50,7 @@ export const metadata: Metadata = {
         shortcut: '/images/favicon.png',
     },
     openGraph: {
-        type: 'website',
-        locale: 'en_US',
+        type: 'website', locale: 'en_US',
         url: 'https://deltax.solutions',
         siteName: 'DeltaX Solutions',
         title: 'DeltaX Solutions — Top Web & Mobile Development',
@@ -75,8 +64,7 @@ export const metadata: Metadata = {
         images: ['/images/og-image.jpg'],
     },
     robots: {
-        index: true,
-        follow: true,
+        index: true, follow: true,
         googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
     },
     alternates: { canonical: 'https://deltax.solutions' },
@@ -93,6 +81,10 @@ const jsonLd = {
     contactPoint: { '@type': 'ContactPoint', email: 'Hello@deltax.solutions', contactType: 'customer service' },
 }
 
+// Must be a STRING (template literal) — it's injected as raw script text.
+// If the backticks are lost, this turns into a function call that returns
+// void, which is what triggered the "'void' is not assignable to type
+// 'string | TrustedHTML'" error.
 const darkModeScript = `
 (function() {
   try {
@@ -101,25 +93,48 @@ const darkModeScript = `
     if (stored === 'dark' || (!stored && prefersDark)) {
       document.documentElement.classList.add('dark');
     }
-  } catch(e) {}
+  } catch (e) {}
 })();
+`
+
+const gtagConfigScript = `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-5KSQ93QHMK');
 `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html
             lang="en"
+            data-scroll-behavior="smooth"
             className={`scroll-smooth ${playfair.variable} ${inter.variable} ${jetbrainsMono.variable}`}
             suppressHydrationWarning
         >
             <head>
-                <script dangerouslySetInnerHTML={{ __html: darkModeScript }} />
+                <Script
+                    id="dark-mode-flash-prevention"
+                    strategy="beforeInteractive"
+                    dangerouslySetInnerHTML={{ __html: darkModeScript }}
+                />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
                 />
             </head>
             <body>
+                {/* Google tag (gtag.js) */}
+                <Script
+                    src="https://www.googletagmanager.com/gtag/js?id=G-5KSQ93QHMK"
+                    strategy="afterInteractive"
+                />
+                <Script
+                    id="google-analytics-config"
+                    strategy="afterInteractive"
+                    dangerouslySetInnerHTML={{ __html: gtagConfigScript }}
+                />
+
                 <Navbar />
                 <main>{children}</main>
                 <Footer />

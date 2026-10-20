@@ -2,7 +2,6 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -17,72 +16,65 @@ const schema = z.object({
     budget: z.string().min(1, 'Please select a budget range'),
     message: z.string().min(20, 'Message must be at least 20 characters'),
 })
-
 type FormValues = z.infer<typeof schema>
 
-const services = [
-    'Web Development',
-    'Mobile App Development',
-    'UI/UX Design',
-    'CMS Solutions',
-    'E-commerce',
-    'ERP / Enterprise Software',
-    'Other',
-]
+const services = ['Web Development', 'Mobile App Development', 'UI/UX Design', 'CMS Solutions', 'E-commerce', 'ERP / Enterprise Software', 'Other']
+const budgets = ['Under $5,000', '$5,000 – $15,000', '$15,000 – $50,000', '$50,000 – $100,000', '$100,000+', 'Not sure yet']
 
-const budgets = [
-    'Under $5,000',
-    '$5,000 – $15,000',
-    '$15,000 – $50,000',
-    '$50,000 – $100,000',
-    '$100,000+',
-    'Not sure yet',
-]
-
-const inputStyle = (hasError: boolean) => ({
+const field = (error: boolean) => ({
     width: '100%',
     background: 'var(--color-card)',
-    border: `1px solid ${hasError ? '#ef4444' : 'var(--color-border)'}`,
-    borderRadius: '8px',
-    padding: '12px 16px',
+    border: `1px solid ${error ? '#ef4444' : 'var(--color-border)'}`,
+    borderRadius: '10px',
+    padding: '13px 16px',
     color: 'var(--color-text)',
-    fontSize: '14px',
+    fontSize: '0.9375rem',
     fontFamily: 'var(--font-body)',
     outline: 'none',
-    transition: 'border-color 0.2s',
+    transition: 'border-color 0.15s',
+    appearance: 'none' as const,
 })
+
+const label = {
+    display: 'block',
+    fontFamily: 'var(--font-mono)',
+    fontSize: '0.65rem',
+    letterSpacing: '0.15em',
+    textTransform: 'uppercase' as const,
+    color: 'var(--color-muted)',
+    marginBottom: '8px',
+}
+
+const err = {
+    color: '#ef4444',
+    fontSize: '0.75rem',
+    fontFamily: 'var(--font-mono)',
+    marginTop: '5px',
+    display: 'block',
+}
 
 export default function SayHiPage() {
     const [submitted, setSubmitted] = useState(false)
     const [submitting, setSubmitting] = useState(false)
     const [serverError, setServerError] = useState('')
 
-    const {
-        register,
-        handleSubmit,
-        formState: { errors },
-        reset,
-    } = useForm<FormValues>({ resolver: zodResolver(schema) })
+    const { register, handleSubmit, formState: { errors }, reset } =
+        useForm<FormValues>({ resolver: zodResolver(schema) })
 
     const onSubmit = async (data: FormValues) => {
         setSubmitting(true)
         setServerError('')
-
         try {
             const res = await fetch('/api/contact', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data),
             })
-
             const json = await res.json()
-
             if (!res.ok || !json.success) {
                 setServerError(json.message || 'Something went wrong. Please try again.')
-                setSubmitting(false)
                 return
             }
-
             setSubmitted(true)
             reset()
         } catch {
@@ -94,147 +86,163 @@ export default function SayHiPage() {
 
     return (
         <>
-            {/* Header */}
+            {/* ── HEADER ── */}
             <section
-                className="topo-bg"
+                className="topo-bg relative border-b"
                 style={{
-                    position: 'relative',
-                    paddingTop: 'clamp(100px, 14vw, 160px)',
-                    paddingBottom: 'clamp(2rem, 5vw, 4rem)',
-                    borderBottom: '1px solid var(--color-border)',
+                    borderColor: 'var(--color-border)',
+                    paddingTop: 'clamp(140px, 18vw, 220px)',
+                    paddingBottom: 'clamp(4rem, 8vw, 7rem)',
                 }}
             >
-                <div className="section-container" style={{ position: 'relative', zIndex: 1 }}>
+                <div className="section-container relative z-10">
                     <AnimateIn>
-                        <nav
-                            style={{
-                                display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '2rem',
-                                fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-muted)'
-                            }}
-                            aria-label="Breadcrumb"
-                        >
-                            <Link href="/" style={{ color: 'var(--color-muted)', textDecoration: 'none' }}
-                                onMouseEnter={e => ((e.target as HTMLElement).style.color = 'var(--color-red)')}
-                                onMouseLeave={e => ((e.target as HTMLElement).style.color = 'var(--color-muted)')}>
-                                Home
-                            </Link>
-                            <span>/</span>
-                            <span style={{ color: 'var(--color-red)' }}>Contact us</span>
-                        </nav>
+                        <span className="tag mb-6 block">Get in touch</span>
                         <h1
+                            className="font-black mb-8 flex flex-wrap items-baseline gap-x-4"
                             style={{
-                                fontFamily: 'var(--font-display)', fontSize: 'clamp(3rem, 8vw, 6rem)',
-                                fontWeight: 900, color: 'var(--color-text)', lineHeight: 1, marginBottom: '1rem'
+                                fontFamily: 'var(--font-display)',
+                                fontSize: 'clamp(2.75rem, 7vw, 6.5rem)',
+                                lineHeight: 0.96,
+                                letterSpacing: '-0.02em',
+                                color: 'var(--color-text)',
                             }}
                         >
-                            Say <span style={{ color: 'var(--color-red)' }}>Hi.</span>
+                            Say<br />
+                            <span style={{ color: 'var(--color-red)', fontStyle: 'italic' }}>Hi.</span>
                         </h1>
-                        <p style={{ color: 'var(--color-muted)', fontSize: '1.1rem', maxWidth: '520px', lineHeight: 1.6 }}>
-                            Tell us about your project. We&apos;ll get back to you within one business day.
+                        <p
+                            className="text-base leading-relaxed"
+                            style={{ color: 'var(--color-muted)', maxWidth: '440px' }}
+                        >
+                            Tell us about your project — we&apos;ll get back to you within one business day.
                         </p>
                     </AnimateIn>
                 </div>
             </section>
 
-            {/* Form + Info */}
-            <section className="section-py" aria-label="Contact form">
+            {/* ── FORM + INFO ── */}
+            <section style={{ background: 'var(--color-bg)', padding: 'clamp(5rem, 10vw, 9rem) 0' }}>
                 <div className="section-container">
-                    <div className="grid grid-cols-1 lg:grid-cols-3" style={{ gap: '4rem' }}>
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-24 items-start">
 
-                        {/* Sidebar info */}
-                        <AnimateIn direction="left" className="lg:col-span-1">
-                            <div style={{ position: 'sticky', top: '100px', display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
+                        {/* Sidebar */}
+                        <AnimateIn direction="left" style={{ position: 'sticky', top: '120px' }}>
+                            <div className="flex flex-col gap-12">
                                 <div>
-                                    <span className="tag" style={{ display: 'block', marginBottom: '1rem' }}>Get in touch</span>
-                                    <h2 style={{
-                                        fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 700,
-                                        color: 'var(--color-text)', lineHeight: 1.2, marginBottom: '1rem'
-                                    }}>
-                                        Let&apos;s Build <span style={{ color: 'var(--color-red)' }}>Together</span>
+                                    <h2
+                                        className="font-bold mb-4"
+                                        style={{
+                                            fontFamily: 'var(--font-display)',
+                                            fontSize: 'clamp(1.6rem, 3vw, 2.4rem)',
+                                            lineHeight: 1.15,
+                                            color: 'var(--color-text)',
+                                        }}
+                                    >
+                                        Let&apos;s build{' '}
+                                        <span style={{ color: 'var(--color-red)', fontStyle: 'italic' }}>together.</span>
                                     </h2>
-                                    <p style={{ color: 'var(--color-muted)', fontSize: '0.9rem', lineHeight: 1.7 }}>
-                                        Whether you&apos;re starting from scratch or leveling up an existing product, we&apos;d love to hear from you.
+                                    <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
+                                        Whether you&apos;re starting from scratch or scaling an existing product, we&apos;d love to hear from you.
                                     </p>
                                 </div>
 
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                                <div className="flex flex-col gap-6">
                                     {[
                                         { label: 'Email', value: 'Hello@deltax.solutions', href: 'mailto:Hello@deltax.solutions' },
                                         { label: 'Location', value: 'Minnesota, USA', href: null },
-                                        { label: 'Hours', value: 'Mon–Fri, 8AM–5PM CT', href: null },
-                                    ].map(item => (
+                                        { label: 'Hours', value: 'Mon–Fri  8AM–5PM CT', href: null },
+                                    ].map((item) => (
                                         <div key={item.label}>
-                                            <p style={{
-                                                fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--color-red)',
-                                                letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '4px'
-                                            }}>
+                                            <p
+                                                style={{
+                                                    fontFamily: 'var(--font-mono)',
+                                                    fontSize: '0.63rem',
+                                                    letterSpacing: '0.15em',
+                                                    textTransform: 'uppercase',
+                                                    color: 'var(--color-red)',
+                                                    marginBottom: '5px',
+                                                }}
+                                            >
                                                 {item.label}
                                             </p>
-                                            {item.href
-                                                ? <a href={item.href} style={{ color: 'var(--color-text)', fontSize: '0.9rem', textDecoration: 'none' }}>
+                                            {item.href ? (
+                                                <a href={item.href} style={{ color: 'var(--color-text)', fontSize: '0.9rem', textDecoration: 'none' }}>
                                                     {item.value}
                                                 </a>
-                                                : <p style={{ color: 'var(--color-text)', fontSize: '0.9rem', margin: 0 }}>{item.value}</p>
-                                            }
+                                            ) : (
+                                                <p style={{ color: 'var(--color-text)', fontSize: '0.9rem', margin: 0 }}>{item.value}</p>
+                                            )}
                                         </div>
                                     ))}
                                 </div>
 
-                                <div style={{ paddingTop: '1.5rem', borderTop: '1px solid var(--color-border)' }}>
-                                    <p style={{
-                                        fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--color-muted)',
-                                        letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.75rem'
-                                    }}>
-                                        Response Time
-                                    </p>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                        <span style={{
-                                            width: '8px', height: '8px', borderRadius: '50%',
-                                            background: '#22c55e', display: 'inline-block', animation: 'pulse 2s infinite'
-                                        }} />
-                                        <span style={{ color: 'var(--color-text)', fontSize: '0.9rem' }}>Within 1 business day</span>
+                                <div className="pt-6 border-t" style={{ borderColor: 'var(--color-border)' }}>
+                                    <div className="flex items-center gap-2.5">
+                                        <span
+                                            style={{
+                                                width: '8px',
+                                                height: '8px',
+                                                borderRadius: '50%',
+                                                background: '#22c55e',
+                                                display: 'inline-block',
+                                                boxShadow: '0 0 0 3px rgba(34,197,94,0.2)',
+                                            }}
+                                        />
+                                        <span style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>
+                                            Response within 1 business day
+                                        </span>
                                     </div>
                                 </div>
                             </div>
                         </AnimateIn>
 
-                        {/* Form */}
+                        {/* Form — spans 2 cols */}
                         <AnimateIn direction="right" className="lg:col-span-2">
                             <AnimatePresence mode="wait">
                                 {submitted ? (
                                     <motion.div
                                         key="success"
-                                        initial={{ opacity: 0, scale: 0.96 }}
+                                        initial={{ opacity: 0, scale: 0.97 }}
                                         animate={{ opacity: 1, scale: 1 }}
-                                        className="card"
+                                        className="text-center rounded-2xl"
                                         style={{
-                                            display: 'flex', flexDirection: 'column', alignItems: 'center',
-                                            justifyContent: 'center', textAlign: 'center', padding: '5rem 2rem'
+                                            background: 'var(--color-surface)',
+                                            border: '1px solid var(--color-border)',
+                                            padding: 'clamp(3rem, 6vw, 5rem)',
                                         }}
                                         role="alert"
                                         aria-live="polite"
                                     >
-                                        <div style={{
-                                            width: '64px', height: '64px', borderRadius: '50%',
-                                            border: '2px solid var(--color-red)', display: 'flex',
-                                            alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem'
-                                        }}>
-                                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                                                <path d="M5 14l7 7L23 7" stroke="var(--color-red)" strokeWidth="2.5"
-                                                    strokeLinecap="round" strokeLinejoin="round" />
+                                        <div
+                                            className="flex items-center justify-center mx-auto mb-8 rounded-full"
+                                            style={{
+                                                width: '64px',
+                                                height: '64px',
+                                                border: '2px solid var(--color-red)',
+                                            }}
+                                        >
+                                            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                                                <path
+                                                    d="M4 13l6 6L22 5"
+                                                    stroke="var(--color-red)"
+                                                    strokeWidth="2.5"
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                />
                                             </svg>
                                         </div>
-                                        <h3 style={{
-                                            fontFamily: 'var(--font-display)', fontSize: '2rem',
-                                            color: 'var(--color-text)', marginBottom: '0.75rem', fontWeight: 700
-                                        }}>
-                                            Message Sent!
+                                        <h3
+                                            className="font-bold mb-3"
+                                            style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', color: 'var(--color-text)' }}
+                                        >
+                                            Message sent!
                                         </h3>
-                                        <p style={{ color: 'var(--color-muted)', marginBottom: '2rem', maxWidth: '360px' }}>
-                                            Thanks for reaching out. We&apos;ll review your project and get back to you within one business day.
+                                        <p className="mx-auto mb-10" style={{ color: 'var(--color-muted)', maxWidth: '340px' }}>
+                                            Thanks for reaching out. We&apos;ll review your project and be in touch shortly.
                                         </p>
                                         <button onClick={() => setSubmitted(false)} className="btn-outline">
-                                            Send Another Message
+                                            Send another message
                                         </button>
                                     </motion.div>
                                 ) : (
@@ -242,152 +250,104 @@ export default function SayHiPage() {
                                         key="form"
                                         onSubmit={handleSubmit(onSubmit)}
                                         noValidate
-                                        aria-label="Contact form"
-                                        style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}
+                                        className="flex flex-col gap-6"
                                     >
                                         {/* Name + Email */}
-                                        <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: '1.5rem' }}>
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                             <div>
-                                                <label htmlFor="name" style={{
-                                                    display: 'block', fontFamily: 'var(--font-mono)',
-                                                    fontSize: '0.65rem', color: 'var(--color-red)', letterSpacing: '0.15em',
-                                                    textTransform: 'uppercase', marginBottom: '8px'
-                                                }}>
-                                                    Name *
-                                                </label>
-                                                <input id="name" type="text" autoComplete="name"
+                                                <label htmlFor="name" style={label}>Name *</label>
+                                                <input
+                                                    id="name"
+                                                    type="text"
+                                                    autoComplete="name"
                                                     {...register('name')}
                                                     placeholder="John Smith"
-                                                    style={inputStyle(!!errors.name)}
+                                                    style={field(!!errors.name)}
                                                 />
-                                                {errors.name && (
-                                                    <p role="alert" style={{
-                                                        color: '#ef4444', fontSize: '0.75rem',
-                                                        fontFamily: 'var(--font-mono)', marginTop: '6px'
-                                                    }}>
-                                                        {errors.name.message}
-                                                    </p>
-                                                )}
+                                                {errors.name && <span style={err} role="alert">{errors.name.message}</span>}
                                             </div>
                                             <div>
-                                                <label htmlFor="email" style={{
-                                                    display: 'block', fontFamily: 'var(--font-mono)',
-                                                    fontSize: '0.65rem', color: 'var(--color-red)', letterSpacing: '0.15em',
-                                                    textTransform: 'uppercase', marginBottom: '8px'
-                                                }}>
-                                                    Email *
-                                                </label>
-                                                <input id="email" type="email" autoComplete="email"
+                                                <label htmlFor="email" style={label}>Email *</label>
+                                                <input
+                                                    id="email"
+                                                    type="email"
+                                                    autoComplete="email"
                                                     {...register('email')}
                                                     placeholder="john@company.com"
-                                                    style={inputStyle(!!errors.email)}
+                                                    style={field(!!errors.email)}
                                                 />
-                                                {errors.email && (
-                                                    <p role="alert" style={{
-                                                        color: '#ef4444', fontSize: '0.75rem',
-                                                        fontFamily: 'var(--font-mono)', marginTop: '6px'
-                                                    }}>
-                                                        {errors.email.message}
-                                                    </p>
-                                                )}
+                                                {errors.email && <span style={err} role="alert">{errors.email.message}</span>}
                                             </div>
                                         </div>
 
                                         {/* Company */}
                                         <div>
-                                            <label htmlFor="company" style={{
-                                                display: 'block', fontFamily: 'var(--font-mono)',
-                                                fontSize: '0.65rem', color: 'var(--color-red)', letterSpacing: '0.15em',
-                                                textTransform: 'uppercase', marginBottom: '8px'
-                                            }}>
-                                                Company <span style={{ color: 'var(--color-muted)' }}>(optional)</span>
+                                            <label htmlFor="company" style={label}>
+                                                Company{' '}
+                                                <span style={{ color: 'var(--color-muted)', textTransform: 'none', letterSpacing: 0, fontSize: '0.7rem' }}>
+                                                    (optional)
+                                                </span>
                                             </label>
-                                            <input id="company" type="text" autoComplete="organization"
+                                            <input
+                                                id="company"
+                                                type="text"
+                                                autoComplete="organization"
                                                 {...register('company')}
                                                 placeholder="Acme Corp"
-                                                style={inputStyle(false)}
+                                                style={field(false)}
                                             />
                                         </div>
 
                                         {/* Service + Budget */}
-                                        <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: '1.5rem' }}>
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                             <div>
-                                                <label htmlFor="service" style={{
-                                                    display: 'block', fontFamily: 'var(--font-mono)',
-                                                    fontSize: '0.65rem', color: 'var(--color-red)', letterSpacing: '0.15em',
-                                                    textTransform: 'uppercase', marginBottom: '8px'
-                                                }}>
-                                                    Service Needed *
-                                                </label>
-                                                <select id="service" {...register('service')}
-                                                    style={{ ...inputStyle(!!errors.service), appearance: 'none', cursor: 'pointer' }}>
+                                                <label htmlFor="service" style={label}>Service Needed *</label>
+                                                <select id="service" {...register('service')} style={field(!!errors.service)}>
                                                     <option value="">Select a service...</option>
-                                                    {services.map(s => <option key={s} value={s}>{s}</option>)}
+                                                    {services.map((s) => (
+                                                        <option key={s} value={s}>{s}</option>
+                                                    ))}
                                                 </select>
-                                                {errors.service && (
-                                                    <p role="alert" style={{
-                                                        color: '#ef4444', fontSize: '0.75rem',
-                                                        fontFamily: 'var(--font-mono)', marginTop: '6px'
-                                                    }}>
-                                                        {errors.service.message}
-                                                    </p>
-                                                )}
+                                                {errors.service && <span style={err} role="alert">{errors.service.message}</span>}
                                             </div>
                                             <div>
-                                                <label htmlFor="budget" style={{
-                                                    display: 'block', fontFamily: 'var(--font-mono)',
-                                                    fontSize: '0.65rem', color: 'var(--color-red)', letterSpacing: '0.15em',
-                                                    textTransform: 'uppercase', marginBottom: '8px'
-                                                }}>
-                                                    Budget Range *
-                                                </label>
-                                                <select id="budget" {...register('budget')}
-                                                    style={{ ...inputStyle(!!errors.budget), appearance: 'none', cursor: 'pointer' }}>
+                                                <label htmlFor="budget" style={label}>Budget Range *</label>
+                                                <select id="budget" {...register('budget')} style={field(!!errors.budget)}>
                                                     <option value="">Select a range...</option>
-                                                    {budgets.map(b => <option key={b} value={b}>{b}</option>)}
+                                                    {budgets.map((b) => (
+                                                        <option key={b} value={b}>{b}</option>
+                                                    ))}
                                                 </select>
-                                                {errors.budget && (
-                                                    <p role="alert" style={{
-                                                        color: '#ef4444', fontSize: '0.75rem',
-                                                        fontFamily: 'var(--font-mono)', marginTop: '6px'
-                                                    }}>
-                                                        {errors.budget.message}
-                                                    </p>
-                                                )}
+                                                {errors.budget && <span style={err} role="alert">{errors.budget.message}</span>}
                                             </div>
                                         </div>
 
                                         {/* Message */}
                                         <div>
-                                            <label htmlFor="message" style={{
-                                                display: 'block', fontFamily: 'var(--font-mono)',
-                                                fontSize: '0.65rem', color: 'var(--color-red)', letterSpacing: '0.15em',
-                                                textTransform: 'uppercase', marginBottom: '8px'
-                                            }}>
-                                                Tell Us About Your Project *
-                                            </label>
-                                            <textarea id="message" rows={6}
+                                            <label htmlFor="message" style={label}>About Your Project *</label>
+                                            <textarea
+                                                id="message"
+                                                rows={6}
                                                 {...register('message')}
                                                 placeholder="Describe your project, goals, timeline, and any requirements..."
-                                                style={{ ...inputStyle(!!errors.message), resize: 'none' }}
+                                                style={{ ...field(!!errors.message), resize: 'none' }}
                                             />
-                                            {errors.message && (
-                                                <p role="alert" style={{
-                                                    color: '#ef4444', fontSize: '0.75rem',
-                                                    fontFamily: 'var(--font-mono)', marginTop: '6px'
-                                                }}>
-                                                    {errors.message.message}
-                                                </p>
-                                            )}
+                                            {errors.message && <span style={err} role="alert">{errors.message.message}</span>}
                                         </div>
 
                                         {/* Server error */}
                                         {serverError && (
-                                            <div role="alert" style={{
-                                                padding: '12px 16px', background: 'rgba(239,68,68,0.1)',
-                                                border: '1px solid rgba(239,68,68,0.3)', borderRadius: '8px',
-                                                color: '#ef4444', fontSize: '0.875rem'
-                                            }}>
+                                            <div
+                                                role="alert"
+                                                className="rounded-lg"
+                                                style={{
+                                                    padding: '12px 16px',
+                                                    background: 'rgba(239,68,68,0.08)',
+                                                    border: '1px solid rgba(239,68,68,0.25)',
+                                                    color: '#ef4444',
+                                                    fontSize: '0.875rem',
+                                                }}
+                                            >
                                                 {serverError}
                                             </div>
                                         )}
@@ -396,39 +356,40 @@ export default function SayHiPage() {
                                         <button
                                             type="submit"
                                             disabled={submitting}
-                                            className="btn-primary"
+                                            className="btn-primary justify-center"
                                             style={{
-                                                justifyContent: 'center', padding: '1rem 2rem',
-                                                fontSize: '0.95rem', opacity: submitting ? 0.65 : 1,
-                                                cursor: submitting ? 'not-allowed' : 'pointer'
+                                                padding: '1rem 2rem',
+                                                fontSize: '1rem',
+                                                opacity: submitting ? 0.65 : 1,
+                                                cursor: submitting ? 'not-allowed' : 'pointer',
                                             }}
                                             aria-busy={submitting}
                                         >
                                             {submitting ? (
                                                 <>
-                                                    <svg className="animate-spin" width="16" height="16" viewBox="0 0 24 24"
-                                                        fill="none" aria-hidden="true">
-                                                        <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3"
-                                                            strokeDasharray="31.4" strokeDashoffset="10" />
+                                                    <svg className="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                                        <circle
+                                                            cx="12"
+                                                            cy="12"
+                                                            r="10"
+                                                            stroke="currentColor"
+                                                            strokeWidth="3"
+                                                            strokeDasharray="31.4"
+                                                            strokeDashoffset="10"
+                                                        />
                                                     </svg>
                                                     Sending...
                                                 </>
                                             ) : (
-                                                <>
-                                                    Send Message
-                                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                                                        <path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" strokeWidth="1.5"
-                                                            strokeLinecap="round" strokeLinejoin="round" />
-                                                    </svg>
-                                                </>
+                                                'Send Message →'
                                             )}
                                         </button>
 
-                                        <p style={{
-                                            color: 'var(--color-muted)', fontSize: '0.75rem',
-                                            textAlign: 'center', fontFamily: 'var(--font-mono)'
-                                        }}>
-                                            We typically respond within 1 business day. No spam, ever.
+                                        <p
+                                            className="text-center"
+                                            style={{ color: 'var(--color-muted)', fontSize: '0.75rem', fontFamily: 'var(--font-mono)' }}
+                                        >
+                                            We respond within 1 business day · No spam, ever
                                         </p>
                                     </motion.form>
                                 )}

@@ -4,184 +4,277 @@ import Image from 'next/image'
 import { AnimateIn } from '@/components/ui/AnimateIn'
 
 export const metadata: Metadata = {
-  title: 'About Us — Software Development Company Since 2018 | DeltaX Solutions',
-  description:
-    'DeltaX Solutions was established in 2018 with a mission to build extraordinary web experiences. Learn about our team, history, and mission in Minnesota.',
-  alternates: { canonical: 'https://deltax.solutions/about-us' },
-  openGraph: {
-    title: 'About Us | DeltaX Solutions',
-    description: 'DeltaX Solutions — established 2018, building world-class software from Minnesota.',
-    url: 'https://deltax.solutions/about-us',
-  },
+    title: 'About Us , Software Development Company Since 2018 | DeltaX Solutions',
+    description: 'DeltaX Solutions was established in 2018 with a mission to build extraordinary web experiences.',
+    alternates: { canonical: 'https://deltax.solutions/about-us' },
 }
 
 const milestones = [
-  { year: '2018', event: 'Founded in Minnesota by a close-knit family of developers.' },
-  { year: '2019', event: 'Launched our first enterprise ERP platform for a regional B2B client.' },
-  { year: '2020', event: 'Expanded to mobile app development; iOS and Android capabilities added.' },
-  { year: '2021', event: 'Grew team and launched UI/UX design practice.' },
-  { year: '2022', event: 'Delivered 30+ projects across e-commerce, SaaS, and enterprise software.' },
-  { year: '2023', event: 'Adopted Next.js and modern cloud architecture as core stack.' },
-  { year: '2024', event: 'Serving B2B & B2C clients internationally from our Minnesota base.' },
+    { year: '2018', event: 'Founded in Minnesota by a close-knit family of developers.' },
+    { year: '2019', event: 'Launched our first enterprise ERP platform for a regional B2B client.' },
+    { year: '2020', event: 'Expanded to mobile app development , iOS and Android capabilities added.' },
+    { year: '2021', event: 'Grew the team and launched a dedicated UI/UX design practice.' },
+    { year: '2022', event: 'Delivered 30+ projects across e-commerce, SaaS, and enterprise software.' },
+    { year: '2023', event: 'Adopted Next.js and modern cloud architecture as our core stack.' },
+    { year: '2024', event: 'Serving B2B & B2C clients internationally from our Minnesota base.' },
 ]
 
 export default function AboutPage() {
-  return (
-    <>
-      {/* Header */}
-      <section className="relative pt-40 pb-20 border-b border-brand-border grid-bg" aria-label="About us header">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse 60% 60% at 50% 0%, rgba(200,169,110,0.05) 0%, transparent 70%)',
-          }}
-          aria-hidden="true"
-        />
-        <div className="section-container">
-          <AnimateIn>
-            <nav className="flex items-center gap-2 font-mono text-xs text-brand-muted mb-8" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-brand-accent transition-colors">Home</Link>
-              <span>/</span>
-              <span className="text-brand-accent">About Us</span>
-            </nav>
-            <span className="tag mb-4 block">Established in 2018</span>
-            <h1 className="text-display text-6xl md:text-8xl text-brand-light mb-6">
-              ABOUT<br /><span className="text-brand-accent">US</span>
-            </h1>
-            <p className="text-brand-muted text-lg max-w-2xl leading-relaxed">
-              We design and develop world-class solutions — one exceptional project at a time.
-            </p>
-          </AnimateIn>
-        </div>
-      </section>
-
-      {/* Story */}
-      <section className="section-py" aria-label="Our story">
-        <div className="section-container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
-            <AnimateIn direction="left">
-              <span className="tag mb-4 block">Unlimited Possibilities</span>
-              <h2 className="text-display text-5xl text-brand-light mb-8 leading-tight">
-                DEVELOPING SOLUTIONS THAT<br />
-                <span className="text-brand-accent">REDEFINE YOUR WORKFLOW</span>
-              </h2>
-              <div className="space-y-5 text-brand-muted leading-relaxed">
-                <p>
-                  In the beginning, a close-knit family of developers set out with a simple mission: to create extraordinary web experiences. What started as a small endeavor soon blossomed into a vibrant team of experts, united by a passion for innovation.
-                </p>
-                <p>
-                  As we grew, so did our impact. Today, we're not just a web development company — we're a trailblazer in reshaping the tech industry. Our journey has been fueled by collaboration, creativity, and a dedication to our clients' visions.
-                </p>
-                <p>
-                  From humble beginnings to groundbreaking achievements, our values remain unchanged. We're still that family of developers, driven by the same enthusiasm that started it all.
-                </p>
-              </div>
-              <div className="flex gap-4 mt-10">
-                <Link href="/say-hi" className="btn-primary">Contact Us</Link>
-                <Link href="/services" className="btn-outline">Our Services</Link>
-              </div>
-            </AnimateIn>
-
-            <AnimateIn direction="right">
-              {/* Image */}
-              <div
-                className="relative aspect-[3/4] rounded-sm overflow-hidden bg-brand-card border border-brand-border mb-6"
-                aria-label="DeltaX Solutions team"
-              >
-                <Image
-                  src="/images/Team.png"
-                  alt="DeltaX Solutions team members collaborating in their Minnesota office"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover opacity-70"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-black/70 via-transparent to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6">
-                  <p className="font-mono text-xs text-brand-accent tracking-widest mb-1">MINNESOTA, USA</p>
-                  <p className="text-brand-light text-sm">Building the future of software, one project at a time.</p>
+    return (
+        <>
+            {/* ── HEADER ── */}
+            <section className="topo-bg" style={{
+                position: 'relative',
+                paddingTop: 'clamp(120px, 16vw, 200px)',
+                paddingBottom: 'clamp(4rem, 8vw, 7rem)',
+                borderBottom: '1px solid var(--color-border)',
+            }}>
+                <div className="section-container" style={{ position: 'relative', zIndex: 1 }}>
+                    <AnimateIn>
+                        <nav style={{
+                            display: 'flex', gap: '8px', alignItems: 'center',
+                            fontFamily: 'var(--font-mono)', fontSize: '0.7rem',
+                            color: 'var(--color-muted)', marginBottom: '2.5rem'
+                        }}>
+                            <Link href="/" style={{ color: 'var(--color-muted)', textDecoration: 'none' }}>Home</Link>
+                            <span style={{ opacity: 0.4 }}>/</span>
+                            <span style={{ color: 'var(--color-red)' }}>About Us</span>
+                        </nav>
+                        <p className="tag" style={{ marginBottom: '1.5rem' }}>Est. 2018 · Minnesota</p>
+                        <h1 style={{
+                            fontFamily: 'var(--font-display)',
+                            fontSize: 'clamp(3rem, 7vw, 6rem)',
+                            fontWeight: 900,
+                            lineHeight: 0.95,
+                            marginBottom: '2rem',
+                            maxWidth: '640px'
+                        }}>
+                            About<br />
+                            <span style={{ color: 'var(--color-red)', fontStyle: 'italic' }}>Us.</span>
+                        </h1>
+                        <p style={{ fontSize: '1.125rem', color: 'var(--color-muted)', maxWidth: '500px' }}>
+                            We design and develop world-class digital solutions , one extraordinary project at a time.
+                        </p>
+                    </AnimateIn>
                 </div>
-              </div>
-            </AnimateIn>
-          </div>
-        </div>
-      </section>
+            </section>
 
-      {/* Mission */}
-      <section className="section-py bg-brand-dark border-t border-brand-border" aria-label="Our mission">
-        <div className="section-container">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <AnimateIn direction="left">
-              <div className="card">
-                <span className="tag mb-4 block">Mission</span>
-                <h3 className="text-display text-3xl text-brand-light mb-4">
-                  WE ASPIRE TO BE<br />
-                  <span className="text-brand-accent">WORLD-CLASS</span>
-                </h3>
-                <p className="text-brand-muted leading-relaxed">
-                  We aspire to be one of the top software development companies — designing and developing world-class websites and applications in less time while maintaining creative freedom.
-                </p>
-              </div>
-            </AnimateIn>
-            <AnimateIn direction="right">
-              <div className="card">
-                <span className="tag mb-4 block">Vision</span>
-                <h3 className="text-display text-3xl text-brand-light mb-4">
-                  SOLUTIONS ACROSS<br />
-                  <span className="text-brand-accent">ANY PLATFORM</span>
-                </h3>
-                <p className="text-brand-muted leading-relaxed">
-                  DeltaX Solutions serves as a creative center, aiding in the creation of cohesive, expert solutions and delivering them with utmost simplicity, all for the purpose of enhancing the world around us.
-                </p>
-              </div>
-            </AnimateIn>
-          </div>
-        </div>
-      </section>
+            {/* ── STORY ── */}
+            <section style={{ background: 'var(--color-bg)', padding: 'clamp(5rem,10vw,9rem) 0' }}>
+                <div className="section-container">
+                    <div style={{
+                        display: 'grid', alignItems: 'start',
+                        gridTemplateColumns: 'repeat(1,1fr)', gap: 'clamp(3rem,6vw,6rem)',
+                    }} className="lg:grid-cols-2">
 
-      {/* Timeline */}
-      <section className="section-py border-t border-brand-border" aria-label="Company timeline">
-        <div className="section-container">
-          <AnimateIn className="mb-16">
-            <span className="tag mb-4 block">History</span>
-            <h2 className="text-display text-5xl text-brand-light">
-              OUR <span className="text-brand-accent">JOURNEY</span>
-            </h2>
-          </AnimateIn>
+                        <AnimateIn direction="left">
+                            <p className="tag" style={{ marginBottom: '1.5rem' }}>Our story</p>
+                            <h2 style={{
+                                fontFamily: 'var(--font-display)',
+                                fontSize: 'clamp(2rem, 4vw, 3.5rem)',
+                                fontWeight: 900,
+                                lineHeight: 1.05,
+                                marginBottom: '2rem'
+                            }}>
+                                Built by people who{' '}
+                                <span style={{ color: 'var(--color-red)', fontStyle: 'italic' }}>love</span>{' '}
+                                what they make.
+                            </h2>
+                            <div style={{
+                                display: 'flex', flexDirection: 'column', gap: '1.25rem',
+                                color: 'var(--color-muted)', lineHeight: 1.8, fontSize: '0.9375rem', marginBottom: '2.5rem'
+                            }}>
+                                <p>A close-knit family of developers set out with one mission: to create extraordinary digital experiences. What started small soon grew into a team united by a shared passion for innovation and craft.</p>
+                                <p>Today we&apos;re more than a web development company , we&apos;re a creative force reshaping how businesses operate in the digital world. Every project is fueled by collaboration, curiosity, and an obsession with quality.</p>
+                                <p>From humble beginnings to international clients, our values have never changed. We&apos;re still that same family of developers, driven by the same fire that started it all.</p>
+                            </div>
+                            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                                <Link href="/say-hi" className="btn-primary">Work with us</Link>
+                                <Link href="/services" className="btn-outline">Our services</Link>
+                            </div>
+                        </AnimateIn>
 
-          <div className="space-y-0">
-            {milestones.map((item, i) => (
-              <AnimateIn key={item.year} delay={i * 0.07}>
-                <div className="flex items-start gap-8 py-6 border-b border-brand-border group">
-                  <span className="text-display text-3xl text-brand-accent tracking-wider w-20 flex-shrink-0 group-hover:text-brand-light transition-colors">
-                    {item.year}
-                  </span>
-                  <p className="text-brand-muted leading-relaxed pt-1 group-hover:text-brand-light transition-colors">
-                    {item.event}
-                  </p>
+                        <AnimateIn direction="right">
+                            {/* Team photo */}
+                            <div style={{ position: 'relative' }}>
+                                <div style={{
+                                    position: 'relative', aspectRatio: '3/4',
+                                    borderRadius: '20px', overflow: 'hidden',
+                                    border: '1px solid var(--color-border)',
+                                    boxShadow: '0 32px 80px rgba(0,0,0,0.1)',
+                                }}>
+                                    <Image
+                                        src="/images/about-team.jpg"
+                                        alt="DeltaX Solutions team"
+                                        fill sizes="(max-width:768px) 100vw, 50vw"
+                                        className="object-cover"
+                                    />
+                                    <div style={{
+                                        position: 'absolute', inset: 0,
+                                        background: 'linear-gradient(to top, rgba(10,10,10,0.6) 0%, transparent 50%)',
+                                    }} aria-hidden="true" />
+                                    <div style={{ position: 'absolute', bottom: '2rem', left: '2rem', right: '2rem' }}>
+                                        <p style={{
+                                            fontFamily: 'var(--font-mono)', fontSize: '0.65rem',
+                                            letterSpacing: '0.15em', textTransform: 'uppercase',
+                                            color: 'rgba(255,255,255,0.55)', marginBottom: '4px'
+                                        }}>Minnesota, USA</p>
+                                        <p style={{ color: '#fff', fontWeight: 600, fontSize: '0.9rem' }}>
+                                            Building the future of software.
+                                        </p>
+                                    </div>
+                                </div>
+                                {/* Stats overlay card */}
+                                <div style={{
+                                    position: 'absolute', bottom: '-2rem', right: '-1.5rem',
+                                    background: 'var(--color-red)', borderRadius: '16px',
+                                    padding: '1.5rem 2rem',
+                                    boxShadow: '0 16px 48px rgba(123,28,28,0.35)',
+                                }}>
+                                    <p style={{
+                                        fontFamily: 'var(--font-display)', fontSize: '2.5rem',
+                                        fontWeight: 900, color: '#fff', lineHeight: 1
+                                    }}>50+</p>
+                                    <p style={{
+                                        fontFamily: 'var(--font-mono)', fontSize: '0.65rem',
+                                        letterSpacing: '0.12em', textTransform: 'uppercase',
+                                        color: 'rgba(255,255,255,0.6)', marginTop: '4px'
+                                    }}>Projects shipped</p>
+                                </div>
+                            </div>
+                        </AnimateIn>
+                    </div>
                 </div>
-              </AnimateIn>
-            ))}
-          </div>
-        </div>
-      </section>
+            </section>
 
-      {/* CTA */}
-      <section className="section-py bg-brand-dark border-t border-brand-border text-center" aria-label="Join us">
-        <div className="section-container">
-          <AnimateIn>
-            <h2 className="text-display text-5xl md:text-6xl text-brand-light mb-6">
-              JOIN US ON THE<br /><span className="text-brand-accent">JOURNEY</span>
-            </h2>
-            <p className="text-brand-muted mb-10 max-w-xl mx-auto">
-              Continue crafting the future of web development — one exceptional project at a time.
-            </p>
-            <div className="flex flex-wrap gap-4 justify-center">
-              <Link href="/say-hi" className="btn-primary text-base px-10 py-4">Start a Project</Link>
-              <Link href="/career" className="btn-outline text-base px-10 py-4">Join Our Team</Link>
-            </div>
-          </AnimateIn>
-        </div>
-      </section>
-    </>
-  )
+            {/* ── MISSION / VISION ── */}
+            <section style={{ background: 'var(--color-surface)', padding: 'clamp(5rem,10vw,9rem) 0' }}>
+                <div className="section-container">
+                    <AnimateIn style={{ marginBottom: '4rem' }}>
+                        <p style={{
+                            fontFamily: 'var(--font-mono)', fontSize: '0.68rem', letterSpacing: '0.18em',
+                            textTransform: 'uppercase', color: 'var(--color-muted)', marginBottom: '1.5rem'
+                        }}>
+                            What we stand for
+                        </p>
+                        <h2 style={{
+                            fontFamily: 'var(--font-display)',
+                            fontSize: 'clamp(2rem,4vw,3.5rem)',
+                            fontWeight: 900, color: 'var(--color-text)',
+                            lineHeight: 0.96, letterSpacing: '-0.02em',
+                        }}>
+                            Mission &{' '}
+                            <span style={{ color: 'var(--color-red)', fontStyle: 'italic' }}>Vision.</span>
+                        </h2>
+                    </AnimateIn>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '1.5rem' }}>
+                        {[
+                            {
+                                label: 'Mission',
+                                title: 'World-class software for every business.',
+                                body: 'We design and develop world-class websites and applications , faster, smarter, and more beautifully than anyone expects.',
+                            },
+                            {
+                                label: 'Vision',
+                                title: 'A creative center for the digital world.',
+                                body: 'DeltaX serves as the creative engine behind cohesive, expert digital solutions , delivered simply, built to last.',
+                            },
+                        ].map((item, i) => (
+                            <AnimateIn key={item.label} delay={i * 0.12}>
+                                <div className="card">
+                                    <span style={{
+                                        fontFamily: 'var(--font-mono)', fontSize: '0.65rem',
+                                        letterSpacing: '0.15em', textTransform: 'uppercase',
+                                        color: 'var(--color-red)', display: 'block', marginBottom: '1.5rem'
+                                    }}>
+                                        {item.label}
+                                    </span>
+                                    <h3 style={{
+                                        fontFamily: 'var(--font-display)', fontSize: 'clamp(1.4rem,2.5vw,2rem)',
+                                        fontWeight: 700, color: 'var(--color-text)', lineHeight: 1.2, marginBottom: '1rem'
+                                    }}>
+                                        {item.title}
+                                    </h3>
+                                    <p style={{ fontSize: '0.9rem', lineHeight: 1.75, color: 'var(--color-muted)' }}>
+                                        {item.body}
+                                    </p>
+                                </div>
+                            </AnimateIn>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ── TIMELINE ── */}
+            <section style={{ background: 'var(--color-bg)', padding: 'clamp(5rem,10vw,9rem) 0' }}>
+                <div className="section-container">
+                    <AnimateIn style={{ marginBottom: '4rem' }}>
+                        <p className="tag" style={{ marginBottom: '1.5rem' }}>History</p>
+                        <h2 style={{
+                            fontFamily: 'var(--font-display)',
+                            fontSize: 'clamp(2rem, 4vw, 3.5rem)',
+                            fontWeight: 900
+                        }}>
+                            Our{' '}
+                            <span style={{ color: 'var(--color-red)', fontStyle: 'italic' }}>journey.</span>
+                        </h2>
+                    </AnimateIn>
+                    <div>
+                        {milestones.map((m, i) => (
+                            <AnimateIn key={m.year} delay={i * 0.06}>
+                                <div style={{
+                                    display: 'grid', gridTemplateColumns: '100px 1fr',
+                                    gap: '2rem', padding: '2rem 0',
+                                    borderTop: '1px solid var(--color-border)',
+                                    alignItems: 'baseline',
+                                }}>
+                                    <span style={{
+                                        fontFamily: 'var(--font-display)',
+                                        fontSize: '1.75rem', fontWeight: 900,
+                                        color: 'var(--color-red)', lineHeight: 1,
+                                    }}>{m.year}</span>
+                                    <p style={{ color: 'var(--color-text)', lineHeight: 1.7, fontSize: '0.9375rem' }}>
+                                        {m.event}
+                                    </p>
+                                </div>
+                            </AnimateIn>
+                        ))}
+                        <div style={{ borderTop: '1px solid var(--color-border)' }} />
+                    </div>
+                </div>
+            </section>
+
+            {/* ── CTA ── */}
+            <section style={{
+                background: 'var(--color-surface)', padding: 'clamp(5rem,10vw,9rem) 0',
+                textAlign: 'center', borderTop: '1px solid var(--color-border)'
+            }}>
+                <div className="section-container">
+                    <AnimateIn>
+                        <p className="tag" style={{ marginBottom: '2rem' }}>Join the journey</p>
+                        <h2 style={{
+                            fontFamily: 'var(--font-display)',
+                            fontSize: 'clamp(2rem, 4vw, 3.5rem)',
+                            fontWeight: 900,
+                            maxWidth: '520px', margin: '0 auto 1.5rem'
+                        }}>
+                            Ready to build something that{' '}
+                            <span style={{ color: 'var(--color-red)', fontStyle: 'italic' }}>matters?</span>
+                        </h2>
+                        <p style={{ fontSize: '1.125rem', color: 'var(--color-muted)', maxWidth: '380px', margin: '0 auto 3rem' }}>
+                            Whether you&apos;re starting from scratch or leveling up an existing product , we&apos;re ready.
+                        </p>
+                        <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                            <Link href="/say-hi" className="btn-primary" style={{ fontSize: '1rem', padding: '1rem 2.5rem' }}>
+                                Start a Project →
+                            </Link>
+                            <Link href="/career" className="btn-outline" style={{ fontSize: '1rem', padding: '1rem 2.5rem' }}>
+                                Join Our Team
+                            </Link>
+                        </div>
+                    </AnimateIn>
+                </div>
+            </section>
+        </>
+    )
 }

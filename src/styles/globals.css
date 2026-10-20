@@ -1,13 +1,10 @@
-﻿/* src/styles/globals.css */
-
-/*
+﻿/*
   @import MUST be the very first rule — before @tailwind directives.
   Turbopack (Next 16) enforces this strictly.
   However, the cleanest approach for Next 16 is to move Google Fonts
   into layout.tsx using next/font/google (zero layout shift, no network
-  request from CSS). This file now contains zero @import statements.
+  request from CSS). This file contains zero @import statements.
 */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -29,6 +26,25 @@
     --color-nav-bg: var(--color-red);
     --color-nav-text: #FFFFFF;
     --topo-opacity: 0.35;
+    /* Hero specific tokens */
+    --hero-graphite: #27272A;
+    --hero-gold: #F59E0B;
+    --hero-gold-hover: #FBBF24;
+    --hero-glass-bg: rgba(24, 24, 27, 0.55);
+    --hero-glass-border: rgba(255, 255, 255, 0.08);
+    /* ── TOKEN BRIDGE FOR NAVBAR & PAGES ── */
+    --bg: var(--color-bg);
+    --surface: var(--color-surface);
+    --card: var(--color-card);
+    --border: var(--color-border);
+    --text: var(--color-text);
+    --text-muted: var(--color-muted);
+    --text-3: var(--color-muted);
+    --red: var(--color-red);
+    --red-light: var(--color-red-light);
+    --red-dark: var(--color-red-dark);
+    --nav-bg: rgba(13, 13, 13, 0.85);
+    --nav-text: var(--color-nav-text);
 }
 
 .dark {
@@ -41,6 +57,19 @@
     --color-nav-bg: var(--color-red-dark);
     --color-nav-text: #FFFFFF;
     --topo-opacity: 0.10;
+    /* ── TOKEN BRIDGE (DARK OVERRIDES) ── */
+    --bg: var(--color-bg);
+    --surface: var(--color-surface);
+    --card: var(--color-card);
+    --border: var(--color-border);
+    --text: var(--color-text);
+    --text-muted: var(--color-muted);
+    --text-3: var(--color-muted);
+    --red: var(--color-red);
+    --red-light: var(--color-red-light);
+    --red-dark: var(--color-red-dark);
+    --nav-bg: rgba(13, 13, 13, 0.85);
+    --nav-text: var(--color-nav-text);
 }
 
 html {
@@ -183,7 +212,6 @@ p, h1, h2, h3, h4, h5, h6, span, a, button, label, li, input, textarea {
 
     100% {
         opacity: 1;
-        transform: translateY(0);
     }
 }
 
@@ -194,5 +222,62 @@ p, h1, h2, h3, h4, h5, h6, span, a, button, label, li, input, textarea {
 
     100% {
         opacity: 1;
+    }
+}
+
+/* ── Hero Buttons & Glow ── */
+.btn-hero-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    font-weight: 500;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+    .btn-hero-outline:hover {
+        border-color: var(--hero-gold);
+        color: #fff;
+        background: rgba(245, 158, 11, 0.12);
+    }
+
+.btn-glow {
+    position: relative;
+    isolation: isolate;
+}
+
+    .btn-glow::before {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        z-index: -1;
+        border-radius: inherit;
+        background: conic-gradient(from 0deg, var(--hero-gold), #fff3d6, var(--hero-gold-hover), var(--hero-gold));
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        animation: hero-glow-spin 3.5s linear infinite paused;
+    }
+
+    .btn-glow:hover::before {
+        opacity: 1;
+        animation-play-state: running;
+    }
+
+@keyframes hero-glow-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-glow::before {
+        animation: none;
     }
 }
