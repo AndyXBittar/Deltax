@@ -1,4 +1,14 @@
 // src/components/layout/Footer.tsx
+
+The layout shift happens because of two CSS rules working together:
+
+1. ** `gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))'` **: This makes the grid create only 3 columns on wide screens because you have 3 root child `<div>`s in the top grid.Each column stretches across the full screen width.
+2. ** Missing`wrap` class padding or constraints **: The `wrap` container either lacks horizontal padding / max - width, or its margins aren't centered (`margin: 0 auto`), causing the leftmost column to push directly against the viewport edge.
+
+### Updated Code
+
+    ```tsx
+// src/components/layout/Footer.tsx
 'use client'
 
 import Link from 'next/link'
@@ -61,19 +71,28 @@ export function Footer() {
             </div>
 
             {/* Content */}
-            <div className="wrap" style={{ position: 'relative', zIndex: 1, paddingTop: '5rem', paddingBottom: '2rem' }}>
+            <div className="wrap" style={{ 
+                position: 'relative', 
+                zIndex: 1, 
+                paddingTop: '5rem', 
+                paddingBottom: '2rem',
+                maxWidth: '1200px',
+                margin: '0 auto',
+                paddingLeft: '1.5rem',
+                paddingRight: '1.5rem'
+            }}>
 
                 {/* Top grid */}
                 <div style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                    gridTemplateColumns: '2fr 1fr 1fr',
                     gap: '3rem',
                     paddingBottom: '3.5rem',
                     borderBottom: '1px solid rgba(255,255,255,0.08)',
                     marginBottom: '2.5rem',
                 }}>
                     {/* Brand */}
-                    <div style={{ gridColumn: 'span 1' }}>
+                    <div>
                         <Link href="/" aria-label="DeltaX Solutions" style={{ display: 'inline-block', marginBottom: '1.5rem' }}>
                             <div style={{ position: 'relative', width: '140px', height: '52px' }}>
                                 <Image src="/images/footerlogo.png" alt="DeltaX Solutions"
@@ -140,7 +159,7 @@ export function Footer() {
                             {[
                                 {
                                     icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>,
-                                    text: 'Mon–Fri  8AM–5PM CT',
+                                    text: 'Mon–Fri 8AM–5PM CT',
                                 },
                                 {
                                     icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>,
@@ -199,3 +218,5 @@ export function Footer() {
         </footer>
     )
 }
+
+```
