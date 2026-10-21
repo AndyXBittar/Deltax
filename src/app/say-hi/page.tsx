@@ -2,7 +2,6 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -106,21 +105,6 @@ export default function SayHiPage() {
             >
                 <div className="section-container" style={{ position: 'relative', zIndex: 1 }}>
                     <AnimateIn>
-                        <nav
-                            style={{
-                                display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '2rem',
-                                fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-muted)'
-                            }}
-                            aria-label="Breadcrumb"
-                        >
-                            <Link href="/" style={{ color: 'var(--color-muted)', textDecoration: 'none' }}
-                                onMouseEnter={e => ((e.target as HTMLElement).style.color = 'var(--color-red)')}
-                                onMouseLeave={e => ((e.target as HTMLElement).style.color = 'var(--color-muted)')}>
-                                Home
-                            </Link>
-                            <span>/</span>
-                            <span style={{ color: 'var(--color-red)' }}>Contact us</span>
-                        </nav>
                         <h1
                             style={{
                                 fontFamily: 'var(--font-display)', fontSize: 'clamp(3rem, 8vw, 6rem)',
