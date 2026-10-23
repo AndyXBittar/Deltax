@@ -14,7 +14,6 @@ const nextConfig = {
             },
         ],
     },
-    compress: false,
     async headers() {
         return [
             {

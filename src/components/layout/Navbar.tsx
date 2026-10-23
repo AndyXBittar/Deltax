@@ -70,21 +70,32 @@ export function Navbar() {
         localStorage.setItem('theme', next ? 'dark' : 'light')
     }
 
+    // Run once on mount too, so a page restored mid-scroll gets the right state
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 20)
+        onScroll()
         window.addEventListener('scroll', onScroll, { passive: true })
         return () => window.removeEventListener('scroll', onScroll)
     }, [])
 
     useEffect(() => { setMobileOpen(false) }, [pathname])
 
-    // Nav text + border colors depend on light/dark
+    // Nav text colors depend on light/dark
     const linkColor = dark ? 'rgba(240,237,237,0.75)' : 'rgba(26,26,26,0.65)'
     const linkActive = dark ? '#F0EDED' : '#1A1A1A'
-    const borderColor = dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'
-    const navBg = dark
-        ? scrolled ? 'rgba(13,13,13,0.97)' : 'rgba(13,13,13,0.95)'
-        : scrolled ? 'rgba(255,255,255,0.97)' : 'rgba(255,255,255,0.95)'
+
+    // Background, blur, border and shadow only appear once the page is scrolled.
+    // At the very top the bar is fully transparent.
+    const navBg = scrolled
+        ? dark ? 'rgba(13,13,13,0.92)' : 'rgba(255,255,255,0.92)'
+        : 'transparent'
+    const borderColor = scrolled
+        ? dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'
+        : 'transparent'
+    const blur = scrolled ? 'blur(14px)' : 'none'
+    const shadow = scrolled
+        ? dark ? '0 2px 20px rgba(0,0,0,0.4)' : '0 2px 20px rgba(0,0,0,0.08)'
+        : 'none'
 
     return (
         <>
@@ -92,24 +103,22 @@ export function Navbar() {
                 className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
                 style={{
                     background: navBg,
-                    backdropFilter: 'blur(14px)',
-                    WebkitBackdropFilter: 'blur(14px)',
+                    backdropFilter: blur,
+                    WebkitBackdropFilter: blur,
                     borderBottom: `1px solid ${borderColor}`,
-                    boxShadow: scrolled
-                        ? dark
-                            ? '0 2px 20px rgba(0,0,0,0.4)'
-                            : '0 2px 20px rgba(0,0,0,0.08)'
-                        : 'none',
+                    boxShadow: shadow,
                 }}
             >
-                <nav className="section-container flex items-center justify-between h-[66px]">
+                {/* Full-width (no max-width cap) so the logo sits near the left
+                    edge of the screen; px values control how close. */}
+                <nav className="w-full flex items-center justify-between h-[66px] px-4 sm:px-6 lg:px-7">
 
                     {/* ── Logo — swaps based on dark mode ── */}
                     <Link href="/" className="flex items-center flex-shrink-0" aria-label="DeltaX Solutions — Home">
                         <div style={{ position: 'relative', width: 'clamp(120px, 13vw, 160px)', height: '48px' }}>
                             {/*
                 Light mode: logo.png (black bg) — mix-blend-mode: multiply
-                  makes the black background vanish against white navbar.
+                  makes the black background vanish against the light navbar.
                 Dark mode: logo-dark.png (true transparent PNG) — no blend needed,
                   renders cleanly with white slash + red triangle on dark bg.
               */}
