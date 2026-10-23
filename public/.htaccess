@@ -1,0 +1,48 @@
+# ============================================================
+# DeltaX Solutions — .htaccess for Hostinger Temp Domain
+# ============================================================
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# 1. Route API requests directly to the PHP backend
+RewriteRule ^api/contact/?$ api/contact.php [L]
+
+# 2. Serve static HTML pages for Next.js routes (e.g. /say-hi -> say-hi.html)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.*)$ $1.html [L]
+
+# 3. Handle subfolder index files (e.g. /say-hi/ -> say-hi/index.html)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.*)$ $1/index.html [L]
+
+# 4. Prevent 404 logs on Next.js RSC data prefetch requests
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)\.txt$ - [L]
+</IfModule>
+
+# Custom 404 page
+ErrorDocument 404 /404.html
+
+# Security headers
+<IfModule mod_headers.c>
+# Silence Next.js RSC data prefetch 404s
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)\.txt$ - [L]
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set X-XSS-Protection "1; mode=block"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Protect config secrets
+<Files "contact-config.php">
+Require all denied
+</Files>

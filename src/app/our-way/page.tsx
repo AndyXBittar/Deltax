@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     title: 'Our Way — How We Build Software | DeltaX Solutions',
     description:
         "Discover DeltaX Solutions' development process — from discovery and design to development, testing, and launch. Our proven methodology delivers results.",
-    alternates: { canonical: 'https://deltax.solutions/our-way' },
+    alternates: { canonical: 'https://deltax.solutions/our-way/' },
 }
 
 const steps = [

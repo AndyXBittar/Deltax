@@ -8,11 +8,11 @@ export const metadata: Metadata = {
     title: 'Services — Software Development, UI/UX, CMS & App Development',
     description:
         'DeltaX Solutions offers software development, e-commerce platforms, CMS solutions, UI/UX design, and mobile app development tailored to your business requirements.',
-    alternates: { canonical: 'https://deltax.solutions/services' },
+    alternates: { canonical: 'https://deltax.solutions/services/' },
     openGraph: {
         title: 'Services | DeltaX Solutions',
         description: 'Full-stack software development, UI/UX design, CMS, and mobile apps.',
-        url: 'https://deltax.solutions/services',
+        url: 'https://deltax.solutions/services/',
     },
 }
 
