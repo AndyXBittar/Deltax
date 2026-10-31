@@ -106,7 +106,7 @@ export default function AboutPage() {
                                 style={{ aspectRatio: '3 / 4', border: '1px solid var(--color-border)' }}
                             >
                                 <Image
-                                    src="/images/Team.png"
+                                    src="/images/Team.jpeg"
                                     alt="DeltaX Solutions team"
                                     fill
                                     sizes="(max-width: 1024px) 100vw, 50vw"

@@ -313,8 +313,8 @@ p, h1, h2, h3, h4, h5, h6, span, a, button, label, li, input, textarea {
     gap: 0.5rem;
     padding: 0.85rem 2rem;
     border-radius: 9999px;
-    border: 1.5px solid rgba(255, 255, 255, 0.45);
-    color: rgba(255, 255, 255, 0.9);
+    border: 1.5px solid var(--color-border-md);
+    color: var(--color-text);
     font-size: 0.95rem;
     font-weight: 500;
     backdrop-filter: blur(8px);
@@ -325,7 +325,7 @@ p, h1, h2, h3, h4, h5, h6, span, a, button, label, li, input, textarea {
 
     .btn-hero-outline:hover {
         border-color: var(--hero-gold);
-        color: #fff;
+        color: var(--color-text);
         background: rgba(245, 158, 11, 0.12);
     }
 
@@ -361,4 +361,180 @@ p, h1, h2, h3, h4, h5, h6, span, a, button, label, li, input, textarea {
     .btn-glow::before {
         animation: none;
     }
+}
+
+/* ── Hero layout ──
+   Small screens: stacked. The navbar sits on the page background, the video
+   fills the width at its true aspect ratio, and the text sits below it.
+   Large screens (1024px+): full-bleed video with the text over it.
+
+   The video box is made taller than its frame by 1 / (1 - top - bottom) and
+   shifted up, so the black letterbox bars baked into the file fall outside
+   the clipped area. --trim-top / --trim-bottom / --video-ratio are measured
+   in Hero.tsx; with no bars they are 0 and nothing is clipped. */
+.hero {
+    position: relative;
+    width: 100%;
+    background: var(--color-bg);
+}
+
+/* Small screens: the strip behind the transparent navbar is painted with the
+   video's own sky colors (measured in Hero.tsx), and the top of the video
+   fades into it, so the navbar floats over one continuous sky. Until the
+   colors are measured it falls back to the page background. */
+.hero-top {
+    position: relative;
+    padding-top: 66px; /* clears the fixed navbar */
+    background: linear-gradient( to right, var(--edge-l, var(--color-bg)), var(--edge-c, var(--color-bg)), var(--edge-r, var(--color-bg)) );
+}
+
+/* Dark mode: a soft shade behind the navbar so the light logo / icons stay readable */
+.dark .hero-top::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 140px;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+}
+
+.hero-media {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #000;
+    aspect-ratio: var(--video-ratio, 16 / 9);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
+}
+
+.hero-video {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center center;
+    height: calc(100% / (1 - var(--trim-top, 0) - var(--trim-bottom, 0)));
+    top: calc(-100% * var(--trim-top, 0) / (1 - var(--trim-top, 0) - var(--trim-bottom, 0)));
+}
+
+.hero-shade {
+    display: none;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1.5rem 3.5rem;
+}
+
+.hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: clamp(0.62rem, 2.6vw, 0.8rem);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 0.75rem;
+}
+
+.hero-wordmark {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 13vw, 4rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--color-text);
+    margin-bottom: 0.2rem;
+}
+
+.hero-sub {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 1.75rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+    .hero {
+        height: 100vh;
+        height: 100svh;
+        min-height: 560px;
+        overflow: hidden;
+        background: #000;
+    }
+
+    .hero-top {
+        display: contents;
+    }
+
+    .dark .hero-top::before {
+        display: none;
+    }
+
+    .hero-media {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        aspect-ratio: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .hero-shade {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.15) 55%, rgba(0, 0, 0, 0.6) 100%);
+    }
+
+    .hero-content {
+        position: absolute;
+        z-index: 2;
+        left: 0;
+        right: 0;
+        bottom: clamp(2rem, 6vw, 4rem);
+        padding: 0 1.5rem;
+    }
+
+    .hero-eyebrow {
+        font-size: clamp(0.65rem, 1.1vw, 0.85rem);
+        color: rgba(255, 255, 255, 0.85);
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-wordmark {
+        font-size: clamp(2.4rem, 6vw, 5rem);
+        color: #fff;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-sub {
+        font-size: clamp(0.55rem, 0.8vw, 0.7rem);
+        color: rgba(255, 255, 255, 0.55);
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-hero-outline {
+        border-color: rgba(255, 255, 255, 0.45);
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+        .btn-hero-outline:hover {
+            color: #fff;
+        }
 }

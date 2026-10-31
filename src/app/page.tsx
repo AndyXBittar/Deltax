@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { AnimateIn } from '@/components/ui/AnimateIn'
+import { Hero } from '@/components/sections/Hero'
 
 export const metadata: Metadata = {
     title: 'DeltaX Solutions — Top Web & Mobile Development | Minnesota',
@@ -39,7 +40,7 @@ const services = [
 ]
 
 const stats = [
-    { value: '50+', label: 'Projects Delivered' },
+    { value: '500+', label: 'Projects Delivered' },
     { value: '2018', label: 'Founded' },
     { value: '24/7', label: 'Support Available' },
     { value: '100%', label: 'Client Focus' },
@@ -48,141 +49,7 @@ const stats = [
 export default function HomePage() {
     return (
         <>
-            {/* ── HERO — full screen video ── */}
-            <section
-                aria-label="Hero"
-                style={{
-                    position: 'relative',
-                    width: '100%',
-                    height: '100vh',
-                    minHeight: '500px',
-                    overflow: 'hidden',
-                    background: '#000',
-                }}
-            >
-                {/*
-                  Full-screen looping background video.
-                  - autoPlay + muted required for browsers to autoplay
-                  - playsInline prevents iOS from going fullscreen
-                  - objectFit: cover fills the entire viewport like a background image
-                  - width/height 100% + absolute positioning keeps it behind content
-                */}
-                {/* No `loop` — plays once on page load/reload, then holds its last frame */}
-                <video
-                    autoPlay
-                    muted
-                    playsInline
-                    aria-hidden="true"
-                    style={{
-                        position: 'absolute',
-                        inset: 0,
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                        objectPosition: 'center center',
-                        display: 'block',
-                        zIndex: 0,
-                    }}
-                >
-                    <source src="/images/DeltaX.mp4" type="video/mp4" />
-                </video>
-
-                {/* Dark overlay so any overlaid text stays readable */}
-                <div
-                    aria-hidden="true"
-                    style={{
-                        position: 'absolute',
-                        inset: 0,
-                        zIndex: 1,
-                        background: 'linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0.6) 100%)',
-                    }}
-                />
-
-                {/* Center kept empty now — content moved to bottom */}
-
-                {/* Bottom-anchored tagline + CTAs */}
-                <div
-                    style={{
-                        position: 'absolute',
-                        bottom: 'clamp(2rem, 6vw, 4rem)',
-                        left: '50%',
-                        transform: 'translateX(-50%)',
-                        zIndex: 2,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        textAlign: 'center',
-                        padding: '0 1.5rem',
-                        width: '100%',
-                    }}
-                >
-                    <p style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: 'clamp(0.65rem, 1.1vw, 0.85rem)',
-                        letterSpacing: '0.28em',
-                        textTransform: 'uppercase',
-                        color: 'rgba(255,255,255,0.85)',
-                        marginBottom: '0.75rem',
-                        textShadow: '0 1px 6px rgba(0,0,0,0.6)',
-                    }}>
-                        The Dawn of an Extraordinary Era
-                    </p>
-
-                    <h1 style={{
-                        fontFamily: 'var(--font-display)',
-                        fontSize: 'clamp(2.4rem, 6vw, 5rem)',
-                        fontWeight: 900,
-                        color: '#FFFFFF',
-                        lineHeight: 1,
-                        textShadow: '0 2px 20px rgba(0,0,0,0.5)',
-                        marginBottom: '0.2rem',
-                    }}>
-                        Delta<span style={{ color: 'var(--color-red)' }}>X</span>
-                    </h1>
-
-                    <p style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: 'clamp(0.55rem, 0.8vw, 0.7rem)',
-                        letterSpacing: '0.3em',
-                        textTransform: 'uppercase',
-                        color: 'rgba(255,255,255,0.55)',
-                        marginBottom: '1.75rem',
-                        textShadow: '0 1px 4px rgba(0,0,0,0.5)',
-                    }}>
-                        Solutions
-                    </p>
-
-                    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-                        <Link
-                            href="/say-hi"
-                            className="btn-primary"
-                            style={{ boxShadow: '0 4px 24px rgba(0,0,0,0.4)', fontSize: '0.95rem', padding: '0.85rem 2rem' }}
-                        >
-                            Get a Consultant →
-                        </Link>
-                        <Link
-                            href="/services"
-                            style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '0.5rem',
-                                padding: '0.85rem 2rem',
-                                borderRadius: '9999px',
-                                border: '1.5px solid rgba(255,255,255,0.45)',
-                                color: 'rgba(255,255,255,0.9)',
-                                fontSize: '0.95rem',
-                                fontWeight: 500,
-                                backdropFilter: 'blur(8px)',
-                                WebkitBackdropFilter: 'blur(8px)',
-                                transition: 'all 0.2s',
-                                textDecoration: 'none',
-                            }}
-                        >
-                            Our Services
-                        </Link>
-                    </div>
-                </div>
-            </section>
+            <Hero/>
 
             {/* ── INTRO ── */}
             <section className="section-py border-t" style={{ borderColor: 'var(--color-border)' }} aria-label="Introduction">
