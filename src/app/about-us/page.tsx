@@ -1,4 +1,4 @@
-// src/app/about-us/page.tsx
+// src/app/about-us/page.ts
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
