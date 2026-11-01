@@ -1,48 +1,26 @@
 // next.config.js
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    // Build a fully static site into the /out folder. That folder is what
+    // gets uploaded to Hostinger's public_html (no Node.js server needed).
+    output: 'export',
+
+    // Each page becomes /page/index.html, so Apache serves clean URLs
+    // (/services/) with no rewrite rules needed.
+    trailingSlash: true,
+
+    devIndicators: false,
+    allowedDevOrigins: ['192.168.137.1'],
+
     images: {
-        formats: ['image/avif', 'image/webp'],
-        // Declare every quality value used across the project:
-        // 75 = Next.js default, 90 = TeamC.avif, 100 = Footer.jpeg
-        qualities: [75, 90, 100],
-        minimumCacheTTL: 60,
-        remotePatterns: [
-            {
-                protocol: 'https',
-                hostname: 'deltax.solutions',
-            },
-        ],
+        // Next's image optimizer needs a server, so it is turned off for a
+        // static export. Images are served exactly as they sit in
+        // public/images, so keep those files compressed.
+        unoptimized: true,
     },
-    compress: false,
-    async headers() {
-        return [
-            {
-                source: '/(.*)',
-                headers: [
-                    { key: 'X-Content-Type-Options', value: 'nosniff' },
-                    { key: 'X-Frame-Options', value: 'DENY' },
-                    { key: 'X-XSS-Protection', value: '1; mode=block' },
-                    { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-                ],
-            },
-            {
-                source: '/images/:file*.mp4',
-                headers: [
-                    { key: 'Content-Type', value: 'video/mp4' },
-                    { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-                    { key: 'Accept-Ranges', value: 'bytes' },
-                ],
-            },
-            {
-                source: '/images/:file*.avif',
-                headers: [
-                    { key: 'Content-Type', value: 'image/avif' },
-                    { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-                ],
-            },
-        ]
-    },
+
+    // NOTE: headers() is not supported with a static export. The security
+    // and caching headers now live in public/.htaccess instead.
 }
 
 module.exports = nextConfig

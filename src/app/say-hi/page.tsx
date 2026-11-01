@@ -15,6 +15,7 @@ const schema = z.object({
     service: z.string().min(1, 'Please select a service'),
     budget: z.string().min(1, 'Please select a budget range'),
     message: z.string().min(20, 'Message must be at least 20 characters'),
+    hp_check: z.string().optional(),
 })
 
 type FormValues = z.infer<typeof schema>
@@ -68,7 +69,7 @@ export default function SayHiPage() {
         setServerError('')
 
         try {
-            const res = await fetch('/api/contact', {
+            const res = await fetch('/api/contact.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data),
@@ -229,6 +230,15 @@ export default function SayHiPage() {
                                         aria-label="Contact form"
                                         style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}
                                     >
+                                        {/* Honeypot: invisible to real visitors, bots tend to fill it in */}
+                                        <div
+                                            aria-hidden="true"
+                                            style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}
+                                        >
+                                            <label htmlFor="hp_check">Leave this field empty</label>
+                                            <input id="hp_check" type="text" tabIndex={-1} autoComplete="off" {...register('hp_check')} />
+                                        </div>
+
                                         {/* Name + Email */}
                                         <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: '1.5rem' }}>
                                             <div>

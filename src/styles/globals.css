@@ -1,13 +1,9 @@
 ﻿/* src/styles/globals.css */
 
 /*
-  @import MUST be the very first rule — before @tailwind directives.
-  Turbopack (Next 16) enforces this strictly.
-  However, the cleanest approach for Next 16 is to move Google Fonts
-  into layout.tsx using next/font/google (zero layout shift, no network
-  request from CSS). This file now contains zero @import statements.
+  No @import statements here on purpose — fonts are loaded in layout.tsx
+  via next/font/google (zero layout shift, no CSS-level network request).
 */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -24,11 +20,46 @@
     --color-surface: #F7F5F5;
     --color-card: #F3F0F0;
     --color-border: #E5DEDE;
+    --color-border-md: #D6CCCC;
     --color-text: #1A1A1A;
+    --color-text-2: #444444;
     --color-muted: #666666;
     --color-nav-bg: var(--color-red);
     --color-nav-text: #FFFFFF;
     --topo-opacity: 0.35;
+    /* Hero specific tokens */
+    --hero-graphite: #27272A;
+    --hero-gold: #F59E0B;
+    --hero-gold-hover: #FBBF24;
+    --hero-glass-bg: rgba(24, 24, 27, 0.55);
+    --hero-glass-border: rgba(255, 255, 255, 0.08);
+    /* ── TOKEN BRIDGE ──
+       Short names used by Navbar and the inner pages. These are aliases of
+       the --color-* tokens above, so they follow light/dark mode
+       automatically (the .dark class lives on <html>, the same element as
+       :root, so no duplicate dark overrides are needed). */
+    --bg: var(--color-bg);
+    --bg-alt: var(--color-surface);
+    --surface: var(--color-surface);
+    --card: var(--color-card);
+    --border: var(--color-border);
+    --border-md: var(--color-border-md);
+    --text: var(--color-text);
+    --text-2: var(--color-text-2);
+    --text-3: var(--color-muted);
+    --text-muted: var(--color-muted);
+    --red: var(--color-red);
+    --red-hover: var(--color-red-light);
+    --red-light: var(--color-red-light);
+    --red-dark: var(--color-red-dark);
+    --nav-text: var(--color-nav-text);
+    /* Navbar glass background once scrolled — light in light mode, dark in
+       dark mode, so the nav links (which use --text) stay readable. */
+    --nav-bg: rgba(255, 255, 255, 0.88);
+    /* Always-dark section background, in both modes. Deliberately NOT an
+       alias of --color-bg, which flips under .dark. */
+    --ink: #0A0A0A;
+    --ink-text: #F5F5F5;
 }
 
 .dark {
@@ -36,11 +67,14 @@
     --color-surface: #141414;
     --color-card: #1C1C1C;
     --color-border: #2A2A2A;
+    --color-border-md: #3A3A3A;
     --color-text: #F0EDED;
+    --color-text-2: #C8C4C4;
     --color-muted: #888888;
     --color-nav-bg: var(--color-red-dark);
     --color-nav-text: #FFFFFF;
     --topo-opacity: 0.10;
+    --nav-bg: rgba(13, 13, 13, 0.88);
 }
 
 html {
@@ -136,6 +170,81 @@ p, h1, h2, h3, h4, h5, h6, span, a, button, label, li, input, textarea {
     }
 }
 
+/* ── Layout wrapper (used by Navbar, Footer, and inner pages) ──
+   Kept outside @layer so it can never be purged or out-ranked. */
+.wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .wrap {
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .wrap {
+        padding-left: 4rem;
+        padding-right: 4rem;
+    }
+}
+
+/* ── Typography scale (used by Our Way / Career / Privacy Policy, if they
+   follow the same pattern as the original inner pages) ── */
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-red);
+    display: inline-block;
+}
+
+.display-xl {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(3.5rem, 8vw, 8rem);
+    line-height: 0.94;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+}
+
+.display-lg {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+    line-height: 0.96;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+}
+
+.display-md {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3.5vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+}
+
+.body-lg {
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: var(--color-text-2);
+}
+
+.body-md {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-muted);
+}
+
 /* ── Topo background ── */
 .topo-bg {
     position: relative;
@@ -195,4 +304,237 @@ p, h1, h2, h3, h4, h5, h6, span, a, button, label, li, input, textarea {
     100% {
         opacity: 1;
     }
+}
+
+/* ── Hero Buttons & Glow ── */
+.btn-hero-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    border-radius: 9999px;
+    border: 1.5px solid var(--color-border-md);
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 500;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+    .btn-hero-outline:hover {
+        border-color: var(--hero-gold);
+        color: var(--color-text);
+        background: rgba(245, 158, 11, 0.12);
+    }
+
+.btn-glow {
+    position: relative;
+    isolation: isolate;
+}
+
+    .btn-glow::before {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        z-index: -1;
+        border-radius: inherit;
+        background: conic-gradient(from 0deg, var(--hero-gold), #fff3d6, var(--hero-gold-hover), var(--hero-gold));
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        animation: hero-glow-spin 3.5s linear infinite paused;
+    }
+
+    .btn-glow:hover::before {
+        opacity: 1;
+        animation-play-state: running;
+    }
+
+@keyframes hero-glow-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-glow::before {
+        animation: none;
+    }
+}
+
+/* ── Hero layout ──
+   Small screens: stacked. The navbar sits on the page background, the video
+   fills the width at its true aspect ratio, and the text sits below it.
+   Large screens (1024px+): full-bleed video with the text over it.
+
+   The video box is made taller than its frame by 1 / (1 - top - bottom) and
+   shifted up, so the black letterbox bars baked into the file fall outside
+   the clipped area. --trim-top / --trim-bottom / --video-ratio are measured
+   in Hero.tsx; with no bars they are 0 and nothing is clipped. */
+.hero {
+    position: relative;
+    width: 100%;
+    background: var(--color-bg);
+}
+
+/* Small screens: the strip behind the transparent navbar is painted with the
+   video's own sky colors (measured in Hero.tsx), and the top of the video
+   fades into it, so the navbar floats over one continuous sky. Until the
+   colors are measured it falls back to the page background. */
+.hero-top {
+    position: relative;
+    padding-top: 66px; /* clears the fixed navbar */
+    background: linear-gradient( to right, var(--edge-l, var(--color-bg)), var(--edge-c, var(--color-bg)), var(--edge-r, var(--color-bg)) );
+}
+
+/* Dark mode: a soft shade behind the navbar so the light logo / icons stay readable */
+.dark .hero-top::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 140px;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+}
+
+.hero-media {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #000;
+    aspect-ratio: var(--video-ratio, 16 / 9);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
+}
+
+.hero-video {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center center;
+    height: calc(100% / (1 - var(--trim-top, 0) - var(--trim-bottom, 0)));
+    top: calc(-100% * var(--trim-top, 0) / (1 - var(--trim-top, 0) - var(--trim-bottom, 0)));
+}
+
+.hero-shade {
+    display: none;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1.5rem 3.5rem;
+}
+
+.hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: clamp(0.62rem, 2.6vw, 0.8rem);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 0.75rem;
+}
+
+.hero-wordmark {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 13vw, 4rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--color-text);
+    margin-bottom: 0.2rem;
+}
+
+.hero-sub {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 1.75rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+    .hero {
+        height: 100vh;
+        height: 100svh;
+        min-height: 560px;
+        overflow: hidden;
+        background: #000;
+    }
+
+    .hero-top {
+        display: contents;
+    }
+
+    .dark .hero-top::before {
+        display: none;
+    }
+
+    .hero-media {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        aspect-ratio: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .hero-shade {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.15) 55%, rgba(0, 0, 0, 0.6) 100%);
+    }
+
+    .hero-content {
+        position: absolute;
+        z-index: 2;
+        left: 0;
+        right: 0;
+        bottom: clamp(2rem, 6vw, 4rem);
+        padding: 0 1.5rem;
+    }
+
+    .hero-eyebrow {
+        font-size: clamp(0.65rem, 1.1vw, 0.85rem);
+        color: rgba(255, 255, 255, 0.85);
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-wordmark {
+        font-size: clamp(2.4rem, 6vw, 5rem);
+        color: #fff;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-sub {
+        font-size: clamp(0.55rem, 0.8vw, 0.7rem);
+        color: rgba(255, 255, 255, 0.55);
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-hero-outline {
+        border-color: rgba(255, 255, 255, 0.45);
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+        .btn-hero-outline:hover {
+            color: #fff;
+        }
 }

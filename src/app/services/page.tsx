@@ -8,45 +8,41 @@ export const metadata: Metadata = {
     title: 'Services — Software Development, UI/UX, CMS & App Development',
     description:
         'DeltaX Solutions offers software development, e-commerce platforms, CMS solutions, UI/UX design, and mobile app development tailored to your business requirements.',
-    alternates: { canonical: 'https://deltax.solutions/services' },
+    alternates: { canonical: 'https://deltax.solutions/services/' },
     openGraph: {
         title: 'Services | DeltaX Solutions',
         description: 'Full-stack software development, UI/UX design, CMS, and mobile apps.',
-        url: 'https://deltax.solutions/services',
+        url: 'https://deltax.solutions/services/',
     },
 }
 
 const services = [
     {
-        number: '01',
         title: 'Software Development',
         description:
             'We create cutting-edge software capable of fulfilling your business requirements. With our approach, we can recognize your pain points and build integrated platforms capable of solving them quickly and easily.',
-        image: '/images/Service1.jpg',
+        image: '/images/Service1.jpeg',
         tags: ['Web Apps', 'APIs', 'Microservices', 'Cloud'],
     },
     {
-        number: '02',
         title: 'E-commerce Solutions',
         description:
             'We help you build online stores that meet your business requirements — from order management to payment methods, loyalty systems, and shipping & delivery services. We provide the best analytics to track customer behavior and purchasing habits.',
-        image: '/images/Service2.jpg',
+        image: '/images/Service2.jpeg',
         tags: ['Order Management', 'Payment Integration', 'Analytics', 'WooCommerce'],
     },
     {
-        number: '03',
-        title: 'CMS Solutions',
+        title: 'Custom Client & SaaS Portals',
         description:
-            'You no longer need to manage static pages manually. We offer dynamic content management systems that handle your content no matter how complex it is, and present it in the easiest way possible.',
-        image: '/images/Service3.jpg',
-        tags: ['Headless CMS', 'Custom CMS', 'Content Strategy', 'SEO'],
+            'We build secure, custom web platforms and SaaS portals designed for both internal teams and external clients. Streamline daily operations by empowering employees to manage workflows, upload user-specific content, and collaborate internally, while giving clients a dedicated, branded portal for secure file sharing, updates, and direct communication.',
+        image: '/images/Service3.jpeg',
+        tags: ['SaaS', 'Client Portals', 'Security', 'Web Platforms'],
     },
     {
-        number: '04',
         title: 'UI/UX Design',
         description:
             'We concentrate on the user experience, pain points, and problem identification. We perform research and user interviews to clearly grasp user needs. After creating wireframes and prototypes, our creative designers transform them into stunning UIs.',
-        image: '/images/Huddle.png',
+        image: '/images/Thumbup.jpeg',
         tags: ['User Research', 'Wireframing', 'Prototyping', 'Design Systems'],
     },
 ]
@@ -118,22 +114,11 @@ export default function ServicesPage() {
                                                     background: 'linear-gradient(to top, rgba(0,0,0,0.35) 0%, transparent 45%)',
                                                 }}
                                             />
-                                            <span
-                                                style={{
-                                                    position: 'absolute', top: '1.25rem', left: '1.25rem',
-                                                    fontFamily: 'var(--font-display)', fontSize: '2.25rem', fontWeight: 900,
-                                                    color: '#fff', opacity: 0.9, lineHeight: 1,
-                                                    textShadow: '0 2px 12px rgba(0,0,0,0.4)',
-                                                }}
-                                            >
-                                                {service.number}
-                                            </span>
                                         </div>
                                     </div>
 
                                     {/* Copy */}
                                     <div className={`flex flex-col justify-center ${i % 2 === 1 ? 'lg:order-1' : 'lg:order-2'}`}>
-                                        <span className="tag mb-5 block">{service.number} / 04</span>
                                         <h2
                                             id={`service-title-${i}`}
                                             style={{

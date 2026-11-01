@@ -54,6 +54,14 @@ export function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false)
     const pathname = usePathname()
 
+    // The site is exported with trailing slashes ("/services/"), but the links are
+    // written without them ("/services"), so compare with the slash removed.
+    // Sub-pages also count (e.g. "/services/web" keeps "Services" highlighted).
+    const isActive = (href: string) => {
+        const current = (pathname || '/').replace(/\/+$/, '') || '/'
+        return href === '/' ? current === '/' : current === href || current.startsWith(href + '/')
+    }
+
     // Init dark mode
     useEffect(() => {
         const stored = localStorage.getItem('theme')
@@ -148,7 +156,7 @@ export function Navbar() {
                     {/* ── Desktop links ── */}
                     <ul className="hidden lg:flex items-center gap-7">
                         {navLinks.map((link) => {
-                            const active = pathname === link.href
+                            const active = isActive(link.href)
                             return (
                                 <li key={link.href}>
                                     <Link
@@ -246,7 +254,7 @@ export function Navbar() {
                                     className="text-3xl font-bold tracking-wide transition-colors duration-200"
                                     style={{
                                         fontFamily: 'var(--font-display)',
-                                        color: pathname === link.href ? 'var(--color-red)' : dark ? '#F0EDED' : '#1A1A1A',
+                                        color: isActive(link.href) ? 'var(--color-red)' : dark ? '#F0EDED' : '#1A1A1A',
                                     }}
                                 >
                                     {link.label}

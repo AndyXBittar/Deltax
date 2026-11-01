@@ -8,11 +8,11 @@ export const metadata: Metadata = {
     title: 'About Us — Software Development Company Since 2018 | DeltaX Solutions',
     description:
         'DeltaX Solutions was established in 2018 with a mission to build extraordinary web experiences. Learn about our team, history, and mission in Minnesota.',
-    alternates: { canonical: 'https://deltax.solutions/about-us' },
+    alternates: { canonical: 'https://deltax.solutions/about-us/' },
     openGraph: {
         title: 'About Us | DeltaX Solutions',
         description: 'DeltaX Solutions — established 2018, building world-class software from Minnesota.',
-        url: 'https://deltax.solutions/about-us',
+        url: 'https://deltax.solutions/about-us/',
     },
 }
 
@@ -106,7 +106,7 @@ export default function AboutPage() {
                                 style={{ aspectRatio: '3 / 4', border: '1px solid var(--color-border)' }}
                             >
                                 <Image
-                                    src="/images/Team.png"
+                                    src="/images/Team.jpeg"
                                     alt="DeltaX Solutions team"
                                     fill
                                     sizes="(max-width: 1024px) 100vw, 50vw"
