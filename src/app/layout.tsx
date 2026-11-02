@@ -1,6 +1,7 @@
 // src/app/layout.tsx
 import type { Metadata } from 'next'
 import Script from 'next/script'
+import { GoogleAnalytics } from '@next/third-parties/google'
 import { Playfair_Display, Inter, JetBrains_Mono } from 'next/font/google'
 import '@/styles/globals.css'
 import { Navbar } from '@/components/layout/Navbar'
@@ -68,7 +69,14 @@ export const metadata: Metadata = {
         index: true, follow: true,
         googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
     },
-    alternates: { canonical: 'https://deltax.solutions' },
+    // Google Search Console ownership (renders <meta name="google-site-verification" ...>).
+    // Keep this in place: Google re-checks it periodically.
+    verification: {
+        google: 'BAJBOO4SzFGCQ9wZoOZyzgE1f3j95S-EE0I0jp8e3IA',
+    },
+    // Canonical URLs are set per page (each page.tsx has its own `alternates.canonical`).
+    // A canonical here would be inherited by every page that doesn't set one and point it
+    // at the homepage.
 }
 
 const jsonLd = {
@@ -98,13 +106,6 @@ const darkModeScript = `
 })();
 `
 
-const gtagConfigScript = `
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-5KSQ93QHMK');
-`
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html
@@ -125,22 +126,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 />
             </head>
             <body>
-                {/* Google tag (gtag.js) */}
-                <Script
-                    src="https://www.googletagmanager.com/gtag/js?id=G-5KSQ93QHMK"
-                    strategy="afterInteractive"
-                />
-                <Script
-                    id="google-analytics-config"
-                    strategy="afterInteractive"
-                    dangerouslySetInnerHTML={{ __html: gtagConfigScript }}
-                />
-
                 <ScrollToTop />
                 <Navbar />
                 <main>{children}</main>
                 <Footer />
             </body>
+            {/* Google Analytics 4. Also records a page view on every client-side navigation. */}
+            <GoogleAnalytics gaId="G-LPVLFV0DX5" />
         </html>
     )
 }

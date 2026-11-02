@@ -1,42 +1,20 @@
 // src/app/sitemap.ts
+import type { MetadataRoute } from 'next'
+
+// Required: with `output: 'export'` this file is turned into a static sitemap.xml at build
+// time, and the build fails without this line.
 export const dynamic = 'force-static'
 
-import { MetadataRoute } from 'next'
+const siteUrl = 'https://deltax.solutions'
+
+// Every page that exists on the site. Trailing slashes match the exported URLs
+// (next.config.js has `trailingSlash: true`) and the canonical tags on each page.
+// Add a line here whenever you add a page.
+const routes = ['/', '/services/', '/our-way/', '/about-us/', '/say-hi/', '/career/', '/privacy-policy/']
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = '[https://deltax.solutions](https://deltax.solutions)'
-    const now = new Date()
-
-    return [
-        {
-            url: `${baseUrl}/`,
-            lastModified: now,
-            changeFrequency: 'monthly',
-            priority: 1,
-        },
-        {
-            url: `${baseUrl}/services/`,
-            lastModified: now,
-            changeFrequency: 'monthly',
-            priority: 0.9,
-        },
-        {
-            url: `${baseUrl}/our-way/`,
-            lastModified: now,
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/about-us/`,
-            lastModified: now,
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/say-hi/`,
-            lastModified: now,
-            changeFrequency: 'yearly',
-            priority: 0.7,
-        },
-    ]
+    return routes.map((route) => ({
+        url: `${siteUrl}${route}`,
+        priority: route === '/' ? 1 : 0.8,
+    }))
 }

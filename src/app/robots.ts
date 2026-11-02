@@ -1,7 +1,9 @@
 // src/app/robots.ts
-export const dynamic = 'force-static'
+import type { MetadataRoute } from 'next'
 
-import { MetadataRoute } from 'next'
+// Required: with `output: 'export'` this file is turned into a static robots.txt at build
+// time, and the build fails without this line.
+export const dynamic = 'force-static'
 
 export default function robots(): MetadataRoute.Robots {
     return {
@@ -9,10 +11,9 @@ export default function robots(): MetadataRoute.Robots {
             {
                 userAgent: '*',
                 allow: '/',
-                disallow: ['/api/', '/_next/'],
+                disallow: ['/api/'], // the contact-form script, not a page
             },
         ],
         sitemap: 'https://deltax.solutions/sitemap.xml',
-        host: 'https://deltax.solutions',
     }
 }
